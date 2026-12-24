@@ -11,9 +11,10 @@
     <script defer src="../scripts/transitions.js"></script>
     <script defer src="../scripts/faceit-snapshot.js"></script>
     <script defer src="../scripts/faceit.js"></script>
+    <script defer src="../scripts/about.js"></script>
 </head>
 <body>
-<header>
+<header id="top">
     <div class="wrap">
         <a class="brand" href="../index.html"><img src="../images/myprofilephoto.png" alt="">Nick’s Blog</a>
         <nav>
@@ -29,12 +30,16 @@
     </div>
 </header>
 <main class="wrap inner about">
-<h1>About me<em>.</em></h1>
-<div class="intro-row">
-<p>Hi, I’m Mykyta Vasiukov. I’m 22 and based in Rotterdam. I’m currently working on my game, <a href="projects.html">Curtu Simulator</a>.</p>
-<div class="actions"><a class="button" href="pc.html">My PC specs →</a></div>
-</div>
-<section class="faceit" aria-labelledby="stats-title">
+<section class="about-intro" aria-labelledby="about-title">
+    <div class="intro-copy">
+        <h1 id="about-title">About me<em>.</em></h1>
+        <p>Hi, I’m Mykyta Vasiukov. I’m 22 and based in Rotterdam. I’m currently working on my game, <a href="projects.html">Curtu Simulator</a>.</p>
+        <div class="actions"><a class="button" href="pc.html">My PC specs →</a></div>
+    </div>
+    <a class="section-arrow" href="#faceit" aria-label="Scroll to FACEIT stats">↓</a>
+</section>
+<section class="faceit" id="faceit" aria-labelledby="stats-title">
+    <a class="section-arrow" href="#top" aria-label="Back to About me">↑</a>
     <h2 id="stats-title">My FACEIT stats <span>(why not)</span></h2>
     <noscript><a href="https://www.faceit.com/ru/players/NeckI1T">NeckI1T on FACEIT ↗</a></noscript>
     <div class="dashboard" hidden>
