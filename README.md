@@ -4,8 +4,8 @@
 
 I’m Nick. This is where I share my PC setup, what I’m learning as a programmer, and the game I’m building at my studio, Studios.
 
-- [Projects](https://my-blog-zeta-two-43.vercel.app/pages/projects.html) — Curtu, currently in development
-- [About me](https://my-blog-zeta-two-43.vercel.app/pages/about.html) — my hardware, peripherals, and setup video
+- [Projects](https://my-blog-zeta-two-43.vercel.app/pages/projects.html) — Curtu Simulator, currently in development
+- [About me](https://my-blog-zeta-two-43.vercel.app/pages/about.html) — [my hardware](https://my-blog-zeta-two-43.vercel.app/pages/pc.html), peripherals, and setup video
 - [Contacts](https://my-blog-zeta-two-43.vercel.app/pages/contacts.html) — where to find me online
 
 ## Run locally
