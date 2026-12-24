@@ -48,6 +48,7 @@
 .scroll-hint {
     position:relative;
     height:68px;
+    padding-right:28px;
     font-size:12px;
 }
 .scroll-hint::before {
@@ -59,23 +60,6 @@
     background:var(--muted);
     opacity:.35;
 }
-.scroll-hint::after {
-    content:"";
-    position:relative;
-    width:16px;
-    height:26px;
-    border:1px solid var(--accent);
-    background:radial-gradient(ellipse at center,var(--accent) 45%,transparent 55%) center 25% / 5px 9px no-repeat var(--ink);
-    border-radius:10px;
-}
-.at-stats .scroll-hint::after { transform:rotate(180deg) }
-@keyframes wheel-hint {
-    0%,100% { background-position:center 20% }
-    60%,80% { background-position:center 76% }
-}
-@media (prefers-reduced-motion:no-preference) {
-    .scroll-hint::after { animation:wheel-hint 2.2s ease-in-out infinite }
-}
 @media (min-width:1100px) {
     .about { width:min(1100px,calc(100% - 244px)) }
 }
@@ -83,7 +67,7 @@
     .section-guide { right:0; justify-items:center; font-size:12px }
     .section-guide a { writing-mode:vertical-rl; padding:10px 0; width:40px }
     .section-guide a:last-child { flex-direction:row-reverse }
-    .scroll-hint { font-size:0; gap:0; height:56px }
+    .scroll-hint { font-size:0; gap:0; height:56px; width:18px; padding:0 }
     .about { width:min(89%,calc(100% - 58px)); margin-left:min(5.5%,16px); margin-right:auto }
 }
 @media (min-width:780px) and (max-width:1099px) {
