@@ -96,7 +96,12 @@
 .profile-rating b { font-size:18px }
 .stats-nav,.team,.season-info>div,.season-line { display:flex; align-items:center }
 .stats-nav { gap:22px; border-bottom:1px solid var(--line); margin-bottom:18px }
-.cs2 { padding:5px 13px; font:italic 900 16px Arial; background:#151515; border:1px solid #383838; border-radius:9px; color:#fff }
+.steam-icon { width:21px; height:21px; overflow:hidden }
+.steam-icon img { display:block; height:100%; width:auto }
+.cs2 { padding:6px 12px; background:#151515; border:1px solid #383838; border-radius:9px }
+.cs2 img { display:block; width:92px }
+.team-logo { width:40px; height:40px; border-radius:50%; object-fit:none; object-position:65% 38% }
+.team .flag { display:inline-block; width:16px; height:11px; vertical-align:middle; margin-left:3px }
 .stats-nav button {
     background:none;
     color:var(--hint);
@@ -121,7 +126,8 @@
 .season-archive small,.season>small { display:block; margin-bottom:3px }
 .season-line { gap:8px; margin-left:auto; color:var(--hint); font-size:13px }
 .season-line b { color:#eee }
-.lvl { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:50%; background:#080808; border:2px solid var(--accent); font:bold 13px Arial; color:white }
+.lvl { display:grid; place-items:center; width:28px; height:28px; flex:none }
+.lvl img { width:100%; height:100% }
 .season {
     background:linear-gradient(95deg,#171717 5%,#141414ba 38%,#101010 85%),
         repeating-linear-gradient(123deg,#191919 0 26px,#333 26px 52px);
@@ -129,8 +135,8 @@
 }
 .season-info { margin-top:12px }
 .season-info>div { gap:10px }
-.season .lvl { width:38px; height:38px; border-width:4px; font-size:18px }
-.season .unranked { color:#aaa; border-color:#363636 }
+.season .lvl { width:38px; height:38px; font-style:normal; font-size:18px }
+.season .unranked { border-radius:50%; background:#080808; color:#aaa; border:4px solid #363636 }
 #rank-status { font-size:19px }
 #placements,.recent,.archive-games { padding:16px 18px }
 #placements { background:var(--ink) }
@@ -256,7 +262,8 @@
     .profile-rating b { font-size:15px }
     .stats-nav { gap:14px; margin-bottom:12px }
     .stats-nav button { font-size:13px }
-    .cs2 { padding:4px 8px; font-size:14px }
+    .cs2 { padding:4px 7px }
+    .cs2 img { width:70px }
     .season,.team,.season-archive summary,#placements,.recent,.archive-games { padding:12px }
     .season-archive summary,.season-info { flex-wrap:wrap; gap:8px }
     .season-archive summary:after { order:1 }
@@ -283,7 +290,8 @@
 @media (max-width:375px) {
     .dashboard { padding:7px }
     .profile { gap:10px }
-    .stats-nav { gap:9px }
+    .stats-nav { gap:7px }
+    .cs2 img { width:58px }
     .stats-nav button { font-size:12px }
     .period button { padding:5px 4px }
     .season-line { font-size:11px }

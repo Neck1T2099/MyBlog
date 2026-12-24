@@ -135,6 +135,11 @@
         });
     }
 
+    function setLevel(img, level) {
+        img.src = '../images/faceit-' + level + '.png';
+        img.title = img.alt = 'Skill level ' + level;
+    }
+
     function renderSeason() {
         // Season 10 began on Dec 9. Newer placement rows identify later seasons.
         const matches = games.matches;
@@ -149,8 +154,15 @@
             'Season ' + season + ' stats';
         byId('season-count').textContent = recent.length;
         byId('season-rate').textContent = (recent.length ? wins / recent.length * 100 : 0).toFixed(1) + '%';
-        byId('season-level').textContent = player.calibrating ? '?' : player.level;
-        byId('season-level').classList.toggle('unranked', player.calibrating);
+        const badge = byId('season-level');
+        if (player.calibrating) {
+            badge.textContent = '?';
+        } else {
+            const icon = new Image();
+            setLevel(icon, player.level);
+            badge.replaceChildren(icon);
+        }
+        badge.classList.toggle('unranked', player.calibrating);
         byId('rank-status').textContent = player.calibrating ? 'Unranked' : format(player.elo) + ' Elo';
         byId('placements').hidden = !player.calibrating;
         const placements = recent.filter(m => m.season === season && m.placement);
@@ -175,8 +187,7 @@
         document.querySelector('.personal .flag').hidden = region !== 'NL';
         byId('rating-label').textContent = player.calibrating ? 'Last Elo' : 'Elo';
         byId('rating').textContent = format(player.elo);
-        byId('level').textContent = player.level;
-        byId('level').title = 'Skill level ' + player.level;
+        setLevel(byId('level'), player.level);
     }
 
     function checked(savedOnly) {

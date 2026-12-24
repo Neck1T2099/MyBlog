@@ -20,6 +20,8 @@ The profile uses the FACEIT avatar and cover. Season 9 and the team membership a
 
 Select the last 10, 20, or 30 games. Each W or L opens that match's details. K/D uses total kills divided by total deaths in the selected games. Placement games count toward the record but have gaps in the graph when Elo is hidden.
 
+The profile uses [FACEIT level badges](https://support.faceit.com/hc/en-us/articles/10525200579740-FACEIT-CS2-Elo-and-skill-levels), the official [Steam](https://store.fastly.steamstatic.com/public/shared/images/header/logo_steam.svg) and [Counter-Strike 2](https://cdn.fastly.steamstatic.com/apps/csgo/images/csgo_react/global/logo_counterstrike2_white.svg) logos, and the supplied Rivium Esports emblem.
+
 To check the data sources locally, run `node -e "const f=require('./lib/faceit.js'); Promise.all([f.profile(),f.history()]).then(console.log)"` with Node.js 22 or newer. If the history table changes, update `parseMatches` in `lib/faceit.js`.
 
 ## Where to make changes
