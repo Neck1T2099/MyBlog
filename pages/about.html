@@ -6,12 +6,12 @@
     <title>About me · Nick’s Blog</title>
     <link rel="icon" type="image/jpeg" sizes="64x64" href="../images/github-avatar.jpg">
     <link rel="stylesheet" href="../styles/style.css">
-    <link rel="stylesheet" href="../styles/faceit.css?v=3">
+    <link rel="stylesheet" href="../styles/faceit.css?v=4">
     <script src="../scripts/theme.js"></script>
     <script defer src="../scripts/transitions.js"></script>
     <script defer src="../scripts/faceit-snapshot.js"></script>
     <script defer src="../scripts/faceit.js"></script>
-    <script defer src="../scripts/about.js?v=2"></script>
+    <script defer src="../scripts/about.js?v=3"></script>
 </head>
 <body>
 <header id="top">
@@ -34,7 +34,44 @@
     <div class="intro-copy">
         <h1 id="about-title">About me<em>.</em></h1>
         <p>Hi, I’m Mykyta Vasiukov. I’m 22 and based in Rotterdam. I’m currently working on my game, <a href="projects.html">Curtu Simulator</a>.</p>
-        <div class="actions"><a class="button" href="pc.html">My PC specs →</a></div>
+    </div>
+</section>
+<section class="pc" id="pc" aria-labelledby="pc-title">
+    <h2 id="pc-title">My PC specs<em>.</em></h2>
+    <div class="setup">
+        <div class="hardware">
+            <section>
+                <h3>Components</h3>
+                <ul>
+                    <li><strong>CPU:</strong> i7-14700K 5.5 GHz</li>
+                    <li><strong>Cooling:</strong> Rog Ryujin III 240mm</li>
+                    <li><strong>DRAM:</strong> Corsair 64 GB DDR5 6000 MHz</li>
+                    <li><strong>GPU:</strong> Asus TUF RTX 4070 TIS</li>
+                    <li><strong>Motherboard:</strong> Rog Strix Z790-F</li>
+                    <li><strong>SSD:</strong> Samsung Pro990 2 TB</li>
+                    <li><strong>HDD:</strong> 2 TB</li>
+                    <li><strong>Power Supply:</strong> Rog Thor 1200W</li>
+                </ul>
+            </section>
+            <section>
+                <h3>Monitors</h3>
+                <ul>
+                    <li>1 (main) Samsung Odyssey G5 (27") 144 Hz</li>
+                    <li>2 (book) Samsung Odyssey G3 (27") 120 Hz</li>
+                    <li>3 (cs2) Asus Tuf VGA1 (24") 270 Hz</li>
+                </ul>
+            </section>
+            <section>
+                <h3>Devices</h3>
+                <ul>
+                    <li><strong>Mic:</strong> HyperX Quadcast S</li>
+                    <li><strong>Keyboard:</strong> Razer Huntsman Mini</li>
+                    <li><strong>Mouse:</strong> Razer Viper Ultimate V2</li>
+                    <li><strong>Sound:</strong> Logitech G733 + HyperX Cloud Earbuds II</li>
+                </ul>
+            </section>
+        </div>
+        <video class="pc-video" width="608" height="848" preload="metadata" aria-label="My PC setup" src="../images/video_2025-08-19_20-12-28.mp4" controls muted loop playsinline></video>
     </div>
 </section>
 <section class="faceit" id="faceit" aria-labelledby="stats-title">
@@ -136,6 +173,8 @@
 <aside class="section-guide" aria-label="Page sections">
     <a href="#top" aria-current="location">About me</a>
     <span class="scroll-hint" aria-hidden="true">Scroll down</span>
+    <a href="#pc">My PC</a>
+    <span class="scroll-hint" aria-hidden="true"></span>
     <a href="#faceit">FACEIT</a>
 </aside>
 </body>

@@ -1,6 +1,8 @@
 (() => {
     const header = document.querySelector('#top');
+    const pc = document.querySelector('#pc');
     const stats = document.querySelector('#faceit');
+    const sections = [header, pc, stats].filter(Boolean);
     const copy = document.querySelector('.intro-copy');
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const guide = document.querySelector('.section-guide');
@@ -9,13 +11,14 @@
 
     function updateGuide() {
         if (!guide) return;
-        const index = stats.getBoundingClientRect().top <= innerHeight / 2 ? 1 : 0;
+        const index = sections.findLastIndex(section => section.getBoundingClientRect().top <= innerHeight / 2);
         if (index === active) return;
         active = index;
-        links[1 - index].removeAttribute('aria-current');
+        links.forEach(link => link.removeAttribute('aria-current'));
         links[index].setAttribute('aria-current', 'location');
-        guide.classList.toggle('at-stats', index === 1);
-        guide.querySelector('.scroll-hint').textContent = index ? 'Scroll up' : 'Scroll down';
+        guide.querySelectorAll('.scroll-hint').forEach((hint, i) => {
+            hint.textContent = i === index ? 'Scroll down' : i === index - 1 ? 'Scroll up' : '';
+        });
     }
 
     function fitIntro() {
@@ -27,12 +30,21 @@
     window.addEventListener('scroll', updateGuide, { passive:true });
     window.addEventListener('resize', updateGuide);
 
-    // Only snap across the introduction. Long pages and match lists scroll normally.
+    // Let visitors read tall sections before snapping to the next one.
     function destination(delta, target) {
         if (target.closest('.match-list') || !delta) return null;
-        const distance = stats.offsetTop - scrollY;
-        if (delta > 0 && distance > 1 && distance <= innerHeight + 1) return stats;
-        if (delta < 0 && distance >= -1 && scrollY > 1) return header;
+        if (delta > 0) {
+            return sections.find(section => {
+                const distance = section.offsetTop - scrollY;
+                return distance > 1 && distance <= innerHeight + 1;
+            });
+        }
+        for (let i = sections.length - 1; i > 0; i--) {
+            if (scrollY >= sections[i].offsetTop - 1) {
+                return scrollY <= sections[i].offsetTop + 1 ? sections[i-1] : null;
+            }
+        }
+        if (scrollY > 1) return header;
         return null;
     }
 
@@ -90,5 +102,6 @@
         }
     }, { threshold:.01 });
     reveal.observe(copy);
+    if (pc) reveal.observe(pc);
     reveal.observe(stats);
 })();

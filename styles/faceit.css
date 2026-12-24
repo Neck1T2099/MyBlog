@@ -10,7 +10,30 @@
 .intro-copy { align-self:center }
 .about h1 { margin:0 0 18px }
 .intro-copy p { max-width:52ch }
-.intro-copy .actions { justify-content:center }
+.pc {
+    display:grid;
+    align-content:center;
+    min-height:100dvh;
+    padding:28px 0;
+}
+#pc-title { margin-bottom:20px; font-size:clamp(28px,3vw,36px); letter-spacing:-.04em }
+.pc .setup { grid-template-columns:minmax(0,1fr) 32%; gap:20px; align-items:center }
+.pc-video { display:block; height:auto; margin:auto; max-width:380px; background:var(--panel) }
+.hardware { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px }
+.hardware section { padding:18px; border-radius:14px; border:1px solid var(--line); background:var(--panel) }
+.hardware section:first-child { grid-column:1/-1 }
+.hardware section:first-child ul { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:18px }
+.hardware h3 { margin:0 0 8px; font-size:19px }
+.hardware ul { margin:0; font-size:14px }
+.hardware li:last-child,.hardware section:first-child li:nth-last-child(2) { border:none }
+@media(max-width:1000px) {
+    .pc .setup { grid-template-columns:1fr }
+}
+@media(max-width:650px) {
+    .hardware,.hardware section:first-child ul { display:block }
+    .hardware section+section { margin-top:12px }
+    .hardware section:first-child li:nth-last-child(2) { border-bottom:1px solid var(--line) }
+}
 .section-guide {
     position:fixed;
     top:50%;
@@ -47,7 +70,7 @@
 }
 .scroll-hint {
     position:relative;
-    height:68px;
+    height:44px;
     padding-right:28px;
     font-size:12px;
 }
@@ -67,7 +90,7 @@
     .section-guide { right:0; justify-items:center; font-size:12px }
     .section-guide a { writing-mode:vertical-rl; padding:10px 0; width:40px }
     .section-guide a:last-child { flex-direction:row-reverse }
-    .scroll-hint { font-size:0; gap:0; height:56px; width:18px; padding:0 }
+    .scroll-hint { font-size:0; gap:0; height:32px; width:18px; padding:0 }
     .about { width:min(89%,calc(100% - 58px)); margin-left:min(5.5%,16px); margin-right:auto }
 }
 @media (min-width:780px) and (max-width:1099px) {
@@ -75,7 +98,7 @@
 }
 @media (max-height:360px) {
     .section-guide a { padding-block:5px }
-    .scroll-hint { height:32px }
+    .scroll-hint { height:12px }
 }
 .faceit { min-height:100vh; padding:24px 0 72px }
 
