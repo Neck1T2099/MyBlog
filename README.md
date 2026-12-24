@@ -21,7 +21,7 @@ Clone the repository and open `index.html` in a browser. The site uses plain HTM
 | `styles/style.css` | Layout, colors, and responsive styles |
 | `scripts/script.js` | Optional greeting saved in the browser |
 | `scripts/landscape.js` | Animated pixel art sky, forest, and lake |
-| `scripts/theme.js` | Day and night switch and saved theme |
+| `scripts/theme.js` | Browser color scheme and per-tab theme switch |
 | `scripts/transitions.js` | Page transitions that respect reduced motion preferences |
 | `images/` | Avatar, social icons, and setup video |
 

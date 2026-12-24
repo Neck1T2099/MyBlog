@@ -1,10 +1,18 @@
-// Apply the saved palette before the browser paints the page.
+// Apply the browser preference or a tab-specific override before the browser paints the page.
 (() => {
     const root = document.documentElement;
+    const dark = matchMedia('(prefers-color-scheme: dark)');
+    const key = 'themeOverride';
     function restore() {
+        let override;
+        try { override = sessionStorage.getItem(key); } catch {}
+        root.classList.toggle('day', override ? override === 'day' : !dark.matches);
+    }
+    function save(day) {
         try {
-            root.classList.toggle('day', localStorage.getItem('theme') === 'day');
-        } catch { /* Keep the current mode when storage is disabled. */ }
+            if (day === !dark.matches) sessionStorage.removeItem(key);
+            else sessionStorage.setItem(key, day ? 'day' : 'night');
+        } catch { /* The toggle still works without storage. */ }
     }
     restore();
 
@@ -29,13 +37,16 @@
         button.addEventListener('click', () => {
             const day = root.classList.toggle('day');
             label();
-            try { localStorage.setItem('theme', day ? 'day' : 'night'); } catch {}
+            save(day);
         });
         function sync() {
             restore();
             label();
         }
         window.addEventListener('pageshow', sync);
-        window.addEventListener('storage', sync);
+        dark.addEventListener('change', () => {
+            save(!dark.matches);
+            sync();
+        });
     });
 })();
