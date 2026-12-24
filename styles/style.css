@@ -18,11 +18,13 @@
     color-scheme:dark;
 }
 :root.day { --day:1; }
+@keyframes page-enter { from { opacity:0 } to { opacity:1 } }
 @media (prefers-reduced-motion:no-preference) {
+    main { animation:page-enter 220ms ease-out }
     :root { transition:--day 2.4s cubic-bezier(.4,0,.4,1) }
     .theme-toggle svg, .theme-toggle g, .theme-toggle .moon { transition:transform 1s,opacity .55s }
 }
-html { background:var(--ink); scrollbar-color:var(--line) var(--ink) }
+html { scrollbar-gutter:stable; background:var(--ink); scrollbar-color:var(--line) var(--ink) }
 body { margin:0; background:var(--ink); color:var(--text); font:16px/1.55 "Segoe UI",sans-serif }
 .wrap { width:min(1100px,89%); margin:auto }
 a { color:inherit; text-decoration:none; transition:border-color .2s }
@@ -32,7 +34,7 @@ header .wrap, nav, .brand, .actions, .heading, .cards :is(a, article) { display:
 header .wrap, .heading { justify-content:space-between }
 header .wrap { min-height:82px }
 .brand { gap:12px; font-size:21px; font-weight:700; letter-spacing:-.7px }
-.brand img { width:42px; border-radius:50%; border:2px solid var(--accent) }
+.brand img { aspect-ratio:1; width:42px; border-radius:50%; border:2px solid var(--accent) }
 nav { gap:clamp(16px,3vw,40px); color:var(--muted); font-weight:500 }
 [aria-current] { text-decoration:underline; text-underline-offset:9px }
 .github,.actions a,button { padding:11px 22px; border:1px solid color-mix(in srgb,#5b536f,#748284 var(--light)); border-radius:9px; font-weight:600 }
@@ -70,13 +72,15 @@ video { width:100%; max-height:72vh; border-radius:14px }
 ul { padding:0; list-style:none; color:var(--muted) }
 li { padding:6px 0; border-bottom:1px solid var(--line) }
 strong { color:var(--accent) }
-.header-actions { display:flex; gap:12px; align-items:center }
+.header-actions { display:flex; gap:12px; align-items:center; --toggle-size:43px }
+/* Reserve the theme button's slot before its script runs. */
+.header-actions:not(:has(.theme-toggle))::after { content:""; width:var(--toggle-size); height:var(--toggle-size) }
 .theme-toggle {
     display:grid;
     place-items:center;
     padding:0;
-    width:43px;
-    height:43px;
+    width:var(--toggle-size);
+    height:var(--toggle-size);
     background:var(--panel);
     border:1px solid var(--line);
     color:var(--accent);
@@ -117,9 +121,9 @@ strong { color:var(--accent) }
 @media(max-width:480px) {
     .brand { gap:7px; font-size:18px }
     .brand img { width:34px }
-    .header-actions { gap:7px }
+    .header-actions { gap:7px; --toggle-size:38px }
     .github { padding:7px 10px; font-size:14px }
-    .theme-toggle { width:38px; height:38px }
+
     .cards article h2 { font-size:19px; column-gap:9px }
     .cards article { padding:16px 12px }
     .game-icon { width:48px; height:48px }

@@ -4,9 +4,6 @@ let fadeOut;
 window.addEventListener('pageshow', () => {
     fadeOut?.cancel();
     fadeOut = null;
-    if (!reducedMotion.matches) {
-        document.querySelector('main').animate([{ opacity: 0 }, { opacity: 1 }], 220);
-    }
 });
 
 document.addEventListener('click', event => {
@@ -16,9 +13,10 @@ document.addEventListener('click', event => {
         event.altKey || reducedMotion.matches) return;
 
     event.preventDefault();
-    if (fadeOut) return;
-    fadeOut = document.querySelector('main').animate(
-        [{ opacity: 1 }, { opacity: 0 }],
+    if (fadeOut || link.href === location.href || link.matches('nav [aria-current="page"]')) return;
+    const main = document.querySelector('main');
+    fadeOut = main.animate(
+        [{ opacity: getComputedStyle(main).opacity }, { opacity: 0 }],
         { duration: 150, fill: 'forwards' }
     );
     fadeOut.onfinish = () => location.assign(link.href);
