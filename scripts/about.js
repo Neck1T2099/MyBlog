@@ -4,10 +4,11 @@
     const copy = document.querySelector('.intro-copy');
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const guide = document.querySelector('.section-guide');
-    const links = guide.querySelectorAll('a');
+    const links = guide?.querySelectorAll('a');
     let active;
 
     function updateGuide() {
+        if (!guide) return;
         const index = stats.getBoundingClientRect().top <= innerHeight / 2 ? 1 : 0;
         if (index === active) return;
         active = index;
