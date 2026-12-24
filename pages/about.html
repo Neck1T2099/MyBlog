@@ -6,8 +6,11 @@
     <title>About me · Nick’s Blog</title>
     <link rel="icon" type="image/jpeg" sizes="64x64" href="../images/github-avatar.jpg">
     <link rel="stylesheet" href="../styles/style.css">
+    <link rel="stylesheet" href="../styles/faceit.css">
     <script src="../scripts/theme.js"></script>
     <script defer src="../scripts/transitions.js"></script>
+    <script defer src="../scripts/faceit-snapshot.js"></script>
+    <script defer src="../scripts/faceit.js"></script>
 </head>
 <body>
 <header>
@@ -25,10 +28,62 @@
         </div>
     </div>
 </header>
-<main class="wrap inner">
+<main class="wrap inner about">
 <h1>About me<em>.</em></h1>
+<div class="intro-row">
 <p>Hi, I’m Mykyta Vasiukov. I’m 22 and based in Rotterdam. I’m currently working on my game, <a href="projects.html">Curtu Simulator</a>.</p>
 <div class="actions"><a class="button" href="pc.html">My PC specs →</a></div>
+</div>
+<section class="faceit" aria-labelledby="stats-title">
+    <div class="stats-heading">
+        <h2 id="stats-title">My FACEIT stats <span>(why not)</span></h2>
+        <a href="https://www.faceit.com/ru/players/NeckI1T" target="_blank" rel="noopener">
+            <img src="../images/myprofilephoto.png" width="30" height="30" alt="">NeckI1T ↗
+        </a>
+    </div>
+    <noscript>Enable JavaScript for match history or open my FACEIT profile above.</noscript>
+    <div class="dashboard" hidden>
+        <div class="stats-top">
+            <div class="rank">
+                <div class="eyebrow">CS2 <span> / </span> <span id="rating-label"></span></div>
+                <div id="rating"></div>
+                <div class="rank-state"><b id="level"></b><span id="placements">Calibrating</span></div>
+            </div>
+            <div class="trend">
+                <div class="trend-title">
+                    <h3>Elo history</h3>
+                    <div class="period" role="group" aria-label="Recent matches">
+                        Last
+                        <button aria-pressed="true" aria-label="Last 10 matches">10</button>
+                        <button aria-pressed="false" aria-label="Last 20 matches">20</button>
+                        <button aria-pressed="false" aria-label="Last 30 matches">30</button>
+                    </div>
+                </div>
+                <div id="plot"></div>
+                <div class="axis"><span id="start-date"></span><span id="missing"></span><span id="end-date"></span></div>
+            </div>
+        </div>
+        <dl class="metrics">
+            <div><dt>Record</dt><dd id="record"></dd></div>
+            <div><dt>Win rate</dt><dd id="win-rate"></dd></div>
+            <div><dt>K/D ratio</dt><dd id="kd"></dd></div>
+            <div><dt>Avg. kills</dt><dd id="avg-kills"></dd></div>
+            <div><dt>Best streak</dt><dd id="streak"></dd></div>
+        </dl>
+        <div class="form-panel">
+            <div class="form-title"><h3>Match history</h3><span>Oldest → Latest</span></div>
+            <div id="results" role="group" aria-label="Choose a match"></div>
+            <div class="game-detail" aria-live="polite" aria-atomic="true">
+                <div><b id="map"></b><time id="played"></time></div>
+                <div><b id="score"></b><small>Score</small></div>
+                <div><b id="kda"></b><small>K / D / A</small></div>
+                <div><b id="change"></b><small id="match-rating"></small></div>
+                <a id="room" target="_blank" rel="noopener">View match ↗</a>
+            </div>
+        </div>
+    </div>
+    <div class="source"><span id="freshness"></span><a href="https://faceitanalyser.com/matches/NeckI1T/cs2" target="_blank" rel="noopener">Match data via Faceit Analyser ↗</a></div>
+</section>
 </main>
 </body>
 </html>
