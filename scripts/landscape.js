@@ -24,7 +24,7 @@
         const sky = layer(), hills = layer(), water = layer(), trees = layer();
         const gradient = sky.createLinearGradient(0, 0, 0, height);
         const colors = light
-            ? ['#86c2d0', '#b9dbd9', '#ffe2b4', '#f9bd84', '#ec9c84']
+            ? ['#517f94', '#8baaaa', '#e3b985', '#dd9566', '#ac6c60']
             : ['#100f26', '#292052', '#68419c', '#e387bd', '#39245f'];
         colors.forEach((color, i) => gradient.addColorStop(i / 4, color));
         sky.fillStyle = gradient;
@@ -39,7 +39,7 @@
         }
 
         const ridges = light
-            ? ['#e6ac84', '#bd8680', '#70898d', '#406f72']
+            ? ['#c78e6a', '#bd8680', '#70898d', '#406f72']
             : ['#8650a0', '#533580', '#342363', '#201845'];
         ridges.forEach((color, i) => {
             hills.fillStyle = color;
@@ -54,7 +54,7 @@
             }
         });
 
-        water.fillStyle = light ? '#80b3b0' : '#493579';
+        water.fillStyle = light ? '#578e90' : '#493579';
         water.fillRect(0, shore, width, height - shore);
         for (let y = shore; y < height; y++) {
             water.fillStyle = light ? '#31647255' : '#21194377';
@@ -63,7 +63,7 @@
             }
             const spread = 28 + (y - shore) * 2;
             for (let j = 0; j < 6; j++) {
-                water.fillStyle = light ? (j ? '#ffdb9388' : '#fff3bb') : (j ? '#f18cca66' : '#ffcdba');
+                water.fillStyle = light ? (j ? '#ffdb9388' : '#ffd290') : (j ? '#f18cca66' : '#ffcdba');
                 water.fillRect(Math.floor(center + (random() - .5) * spread - 6), y, Math.ceil(random() * 16), 1);
             }
         }
@@ -111,15 +111,15 @@
         if (light < 1) drawStars(t, 1 - light);
         const y = Math.round(79 - light * 20 + 10 * Math.sin(light * Math.PI));
         const glow = ctx.createRadialGradient(center, y, 18, center, y, 112);
-        glow.addColorStop(0, `rgba(255,${178 + light * 37},${207 - light * 91},.8)`);
-        glow.addColorStop(1, 'rgba(255,173,104,0)');
+        glow.addColorStop(0, `rgba(255,${167 + light * 22},${207 - light * 112},.56)`);
+        glow.addColorStop(1, 'rgba(255,153,140,0)');
         ctx.fillStyle = glow;
         ctx.fillRect(center - 112, 0, 224, height);
         const radius = Math.round(26 + light * 4);
         for (let row = -radius; row <= radius; row++) {
             const r = Math.round(Math.sqrt(radius ** 2 - row ** 2 + 14));
             const shade = row > 6 ? 1 : 0;
-            ctx.fillStyle = `rgb(255,${245 - 18 * shade - light * 7},${223 - 19 * shade - light * 71})`;
+            ctx.fillStyle = `rgb(255,${234 - 18 * shade - light * 23},${213 - 19 * shade - light * 83})`;
             ctx.fillRect(center - r, y + row, 2 * r + 1, 1);
         }
 
@@ -128,7 +128,7 @@
             if (high && light === 0) continue;
             const left = (x + t * speed) % (width + 120) - 100 - (high ? (1 - light) * 65 : 0);
             ctx.globalAlpha = high ? .82 * light : .13 + .36 * light;
-            ctx.fillStyle = high ? '#fff7de' : `rgb(255,${185 + light * 53},${207 - light * 10})`;
+            ctx.fillStyle = high ? '#ebd6b7' : `rgb(255,${185 + light * 53},${207 - light * 10})`;
             for (const [dx, dy, w, h] of parts) ctx.fillRect(left + dx, y + dy, w, h);
         }
         ctx.globalAlpha = 1;

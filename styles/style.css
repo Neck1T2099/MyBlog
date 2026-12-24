@@ -7,28 +7,27 @@
 :root {
     --day:0;
     --light:calc(var(--day) * 100%);
-    /* Flip the text contrast as the background crosses mid-brightness. */
-    --foreground:clamp(0%,calc((var(--day) - .49) * 100000%),100%);
-    --ink:color-mix(in srgb,#0d0c19,#f8f2e7 var(--light));
-    --text:color-mix(in srgb,#faf8ff,#242d34 var(--foreground));
-    --accent:color-mix(in srgb,#bea1ff,#995127 var(--foreground));
-    --line:color-mix(in srgb,#2c293e,#ded4c4 var(--light));
-    --panel:color-mix(in srgb,#171525,#fffaf1 var(--light));
-    --muted:color-mix(in srgb,#d0ccdf,#494b4c var(--foreground));
-    --hover:color-mix(in srgb,#221d36,#efe2cf var(--light));
-    --sky:color-mix(in srgb,#100f26,#faf2e2 var(--light));
+    --ink:color-mix(in srgb,#0d0c19,#253338 var(--light));
+    --text:color-mix(in srgb,#faf8ff,#ffedd2 var(--light));
+    --accent:color-mix(in srgb,#bea1ff,#ffca85 var(--light));
+    --line:color-mix(in srgb,#2c293e,#455459 var(--light));
+    --panel:color-mix(in srgb,#171525,#304146 var(--light));
+    --muted:color-mix(in srgb,#d0ccdf,#e3dace var(--light));
+    --hover:color-mix(in srgb,#221d36,#3d4c4f var(--light));
+    --sky:color-mix(in srgb,#100f26,#253338 var(--light));
     color-scheme:dark;
 }
-:root.day { --day:1; color-scheme:light }
+:root.day { --day:1; }
 @media (prefers-reduced-motion:no-preference) {
-    :root { transition:--day 1.6s ease-in-out }
+    :root { transition:--day 2.4s cubic-bezier(.4,0,.4,1) }
     .theme-toggle svg, .theme-toggle g, .theme-toggle .moon { transition:transform 1s,opacity .55s }
 }
+html { background:var(--ink); scrollbar-color:var(--line) var(--ink) }
 body { margin:0; background:var(--ink); color:var(--text); font:16px/1.55 "Segoe UI",sans-serif }
 .wrap { width:min(1100px,89%); margin:auto }
 a { color:inherit; text-decoration:none; transition:border-color .2s }
 a:hover, [aria-current], em, .heading a, .inner p a { color:var(--accent) }
-header { background:color-mix(in srgb,#100f20,#fcf6eb var(--light)); border-bottom:1px solid var(--line) }
+header { background:color-mix(in srgb,#100f20,#233034 var(--light)); border-bottom:1px solid var(--line) }
 header .wrap, nav, .brand, .actions, .heading, .cards :is(a, article) { display:flex; align-items:center }
 header .wrap, .heading { justify-content:space-between }
 header .wrap { min-height:82px }
@@ -36,11 +35,11 @@ header .wrap { min-height:82px }
 .brand img { width:42px; border-radius:50%; border:2px solid var(--accent) }
 nav { gap:clamp(16px,3vw,40px); color:var(--muted); font-weight:500 }
 [aria-current] { text-decoration:underline; text-underline-offset:9px }
-.github,.actions a,button { padding:11px 22px; border:1px solid color-mix(in srgb,#5b536f,#bdac97 var(--light)); border-radius:9px; font-weight:600 }
+.github,.actions a,button { padding:11px 22px; border:1px solid color-mix(in srgb,#5b536f,#748284 var(--light)); border-radius:9px; font-weight:600 }
 .github { padding:8px 17px }
 .hero { position:relative; isolation:isolate; display:grid; min-height:clamp(460px,57vh,620px); padding:60px 0 }
 canvas,.hero:after { position:absolute; inset:0; width:100%; height:100%; z-index:-1; image-rendering:pixelated }
-.hero:after { content:""; background:linear-gradient(90deg,var(--ink) 3%,color-mix(in srgb,var(--ink) 92%,transparent) 25%,color-mix(in srgb,var(--ink) 84%,transparent) 41%,transparent 66%),linear-gradient(transparent 85%,var(--ink)) }
+.hero:after { content:""; background:linear-gradient(90deg,var(--ink) 3%,color-mix(in srgb,var(--ink) 92%,transparent) 25%,color-mix(in srgb,var(--ink) 84%,transparent) clamp(41%, 470px, 54%),transparent 66%),linear-gradient(transparent 85%,var(--ink)) }
 summary { display:inline-block; cursor:pointer; font: bold 14px Consolas,monospace; color:var(--accent); letter-spacing:1px; overflow-wrap:anywhere }
 summary:before { content:"> "; color:var(--accent) }
 summary span+span { opacity:.75 }
@@ -51,8 +50,8 @@ h1 { font-size:clamp(54px,7vw,100px); line-height:1.13; letter-spacing:-.065em; 
 em { font-style:normal }
 p { color:var(--muted); font-size:clamp(18px,1.52vw,22px); max-width:43ch }
 .actions { margin-top:32px; gap:14px }
-.button,button { background:var(--accent); color:color-mix(in srgb,#0d0c19,#f8f2e7 var(--foreground)); border-color:transparent; cursor:pointer }
-.button:hover,button:hover { background:color-mix(in srgb,#ddcdff,#7a3d19 var(--light)); color:var(--ink) }
+.button,button { background:var(--accent); color:var(--ink); border-color:transparent; cursor:pointer }
+.button:hover,button:hover { background:color-mix(in srgb,#ddcdff,#ffdcab var(--light)); color:var(--ink) }
 .featured,.inner { padding:44px 0 72px }
 .heading { margin-bottom:22px }
 .heading h2 { font-size:30px; letter-spacing:-1px }
@@ -60,7 +59,7 @@ p { color:var(--muted); font-size:clamp(18px,1.52vw,22px); max-width:43ch }
 .cards { display:grid; grid-template-columns:repeat(2,1fr); gap:20px }
 .cards :is(a, article) { padding:26px; gap:20px; background:var(--panel); border:1px solid var(--line); border-radius:15px; color:var(--muted) }
 .cards a:hover,.github:hover,.actions a:hover { border-color:var(--accent); background-color:var(--hover); color:var(--text) }
-.actions .button:hover { background:color-mix(in srgb,#ddcdff,#7a3d19 var(--light)); color:var(--ink) }
+.actions .button:hover { background:color-mix(in srgb,#ddcdff,#ffdcab var(--light)); color:var(--ink) }
 .cards a:after { content:"↗"; margin-left:auto; align-self:flex-start; font-size:21px }
 .cards h2 { color:var(--text); font-size:22px; margin-bottom:4px }
 .game-icon { flex:none; object-fit:contain; image-rendering:pixelated }
@@ -97,7 +96,7 @@ strong { color:var(--accent) }
     border-radius:20px;
     font:600 13px/1.45 "Segoe UI",sans-serif;
     background:color-mix(in srgb,#37ce85 12%,transparent);
-    color:color-mix(in srgb,#77ebb0,#126340 var(--foreground));
+    color:color-mix(in srgb,#77ebb0,#87edb2 var(--light));
     border:1px solid #35bc792e;
 }
 .status:before { content:""; width:7px; height:7px; border-radius:50%; background:currentColor; box-shadow:0 0 7px #37ce8555 }
