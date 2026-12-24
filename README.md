@@ -2,7 +2,7 @@
 
 **[Open the live site ↗](https://my-blog-zeta-two-43.vercel.app/)**
 
-I’m Nick. This is where I share my PC setup, what I’m learning as a programmer, and the game I’m building at my studio, Studios.
+I’m Nick. This is where I share my projects, PC setup, and game that I’m building at my studio.
 
 - [Projects](https://my-blog-zeta-two-43.vercel.app/pages/projects.html) — Curtu Simulator, currently in development
 - [About me](https://my-blog-zeta-two-43.vercel.app/pages/about.html) — [my hardware](https://my-blog-zeta-two-43.vercel.app/pages/pc.html), peripherals, and setup video
