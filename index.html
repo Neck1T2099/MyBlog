@@ -1,35 +1,50 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nick's Blog</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nick’s Blog</title>
     <link rel="stylesheet" href="styles/style.css">
+    <script defer src="scripts/transitions.js"></script>
 </head>
 <body>
-    <div id="intro" class="container">
-        <div id="message" class="message"></div>
-        <div id="nameInput" class="hidden">
-            <input type="text" id="username" placeholder="Enter your name" />
-            <button id="submitName">Submit</button>
-        </div>
-        <button id="skipBtn" class="skip-btn">Skip</button>
+<header>
+    <div class="wrap">
+        <a class="brand" href="index.html"><img src="images/myprofilephoto.png" alt="">Nick’s Blog</a>
+        <nav>
+            <a aria-current="page" href="index.html">Home</a>
+            <a href="pages/about.html">About me</a>
+            <a href="pages/blog.html">Blog</a>
+            <a href="pages/projects.html">Projects</a>
+            <a href="pages/contacts.html">Contacts</a>
+        </nav>
+        <a class="github" href="https://github.com/Neck1T2099">GitHub ↗</a>
     </div>
+</header>
+<main>
 
-    <div id="mainContent" class="hidden">
-        <div id="radialNav" class="radial-nav">
-            <a id="githubLink" href="#" target="_blank" class="avatar-container" title="Visit my GitHub">
-                <img id="avatar" alt="GitHub avatar" class="avatar">
-                <span class="tooltip">Visit my GitHub</span>
-            </a>
-            <a class="item nav-link" style="--i:0" href="pages/about.html" data-direction="right">About me</a>
-            <a class="item nav-link" style="--i:1" href="pages/blog.html" data-direction="down">Blog</a>
-            <a class="item nav-link" style="--i:2" href="pages/projects.html" data-direction="left">Projects</a>
-            <a class="item nav-link" style="--i:3" href="pages/contacts.html" data-direction="up">Contacts</a>
-        </div>
+<section class="hero">
+    <canvas aria-hidden="true"></canvas>
+    <div class="wrap">
+        <details>
+            <summary><span id="welcome">Welcome to my blog</span> <span aria-hidden="true">✎</span></summary>
+            <form><input aria-label="Your name" placeholder="Your name" maxlength="24"><button>Save</button></form>
+        </details>
+        <h1>Hi, I’m <em>Nick.</em></h1>
+        <p>I’m learning to code. Here’s where I share my projects, my setup and what I learn along the way.</p>
+        <div class="actions"><a class="button" href="pages/about.html">About me　→</a><a href="pages/contacts.html">Get in touch</a></div>
     </div>
-
-    <script src="scripts/script.js"></script>
-    <script src="scripts/navigation.js"></script>
+</section>
+<section class="wrap featured">
+    <div class="heading"><h2>My projects</h2><a href="pages/projects.html">All projects →</a></div>
+    <div class="cards">
+    <article>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h8q4 0 5 5l1 6q0 4-4 1l-3-3H9l-3 3q-4 3-4-1l1-6q1-5 5-5Z M5 11h6M8 8v6m7-3h2m0-2h2"/></svg>
+        <div><h2>Curto Simulator</h2>I’m developing this game at my studio, Studios.</div>
+    </article>
+</div>
+</section>
+<script src="scripts/script.js"></script>
+</main>
 </body>
 </html>

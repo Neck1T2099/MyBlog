@@ -1,25 +1,29 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog - Nick's Blog</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Blog · Nick’s Blog</title>
     <link rel="stylesheet" href="../styles/style.css">
+    <script defer src="../scripts/transitions.js"></script>
 </head>
 <body>
-    <div class="back-menu">
-        <a href="../index.html" class="back-btn" data-direction="up">Back in lobby</a>
-        <div class="quick-nav">
-            <a href="about.html" data-direction="right">About me</a>
-            <a href="contacts.html" data-direction="up">Contacts</a>
-            <a href="projects.html" data-direction="left">Projects</a>
-        </div>
+<header>
+    <div class="wrap">
+        <a class="brand" href="../index.html"><img src="../images/myprofilephoto.png" alt="">Nick’s Blog</a>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="about.html">About me</a>
+            <a aria-current="page" href="blog.html">Blog</a>
+            <a href="projects.html">Projects</a>
+            <a href="contacts.html">Contacts</a>
+        </nav>
+        <a class="github" href="https://github.com/Neck1T2099">GitHub ↗</a>
     </div>
-    <div class="container">
-        <p><strong>Coming soon...</strong></p>
-        <p>Still in developing.</p>
-    </div>
-    <script src="../scripts/navigation.js"></script>
-    <script src="../scripts/backButton.js"></script>
+</header>
+<main class="wrap inner">
+<h1>Blog<em>.</em></h1>
+<p>My first post is coming soon. In the meantime, take a look at <a href="projects.html">my projects →</a></p>
+</main>
 </body>
 </html>
