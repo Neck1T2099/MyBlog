@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Nick’s Blog</title>
     <link rel="stylesheet" href="styles/style.css">
+    <script src="scripts/theme.js"></script>
     <script defer src="scripts/transitions.js"></script>
 </head>
 <body>
@@ -18,7 +19,9 @@
             <a href="pages/projects.html">Projects</a>
             <a href="pages/contacts.html">Contacts</a>
         </nav>
-        <a class="github" href="https://github.com/Neck1T2099">GitHub ↗</a>
+        <div class="header-actions">
+            <a class="github" href="https://github.com/Neck1T2099">GitHub ↗</a>
+        </div>
     </div>
 </header>
 <main>
@@ -31,7 +34,7 @@
             <form><input aria-label="Your name" placeholder="Your name" maxlength="24"><button>Save</button></form>
         </details>
         <h1>Hi, I’m <em>Nick.</em></h1>
-        <p>I’m learning to code. Here’s where I share my projects, my setup and what I learn along the way.</p>
+        <p>Development of games, websites, and applications. Here you’ll find all my current and future projects. Have fun!</p>
         <div class="actions"><a class="button" href="pages/about.html">About me　→</a><a href="pages/contacts.html">Get in touch</a></div>
     </div>
 </section>
@@ -40,11 +43,12 @@
     <div class="cards">
     <article>
         <img class="game-icon" src="images/curtu.png" width="64" height="64" alt="">
-        <div><h2>Curtu Simulator</h2>Very busy with that one.</div>
+        <div><h2>Curtu Simulator <span class="status">Active</span></h2>Very busy with that one.</div>
     </article>
 </div>
 </section>
 <script src="scripts/script.js"></script>
+<script src="scripts/landscape.js"></script>
 </main>
 </body>
 </html>
