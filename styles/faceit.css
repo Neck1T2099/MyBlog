@@ -19,20 +19,14 @@
 #pc-title { margin-bottom:20px; font-size:clamp(28px,3vw,36px); letter-spacing:-.04em }
 .pc .setup { grid-template-columns:minmax(0,1fr) 32%; gap:20px; align-items:center }
 .pc-video { display:block; height:auto; margin:auto; max-width:380px; background:var(--panel) }
-.hardware { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px }
-.hardware section { padding:18px; border-radius:14px; border:1px solid var(--line); background:var(--panel) }
-.hardware section:first-child { grid-column:1/-1 }
-.hardware section:first-child ul { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:18px }
+.hardware { padding:20px; border-radius:14px; border:1px solid var(--line); background:var(--panel) }
 .hardware h3 { margin:0 0 8px; font-size:19px }
-.hardware ul { margin:0; font-size:14px }
-.hardware li:last-child,.hardware section:first-child li:nth-last-child(2) { border:none }
-@media(max-width:1000px) {
+.hardware ul { margin:0 }
+.hardware li { padding:10px 0 }
+.hardware li:last-child { border:none }
+@media(max-width:850px) {
     .pc .setup { grid-template-columns:1fr }
-}
-@media(max-width:650px) {
-    .hardware,.hardware section:first-child ul { display:block }
-    .hardware section+section { margin-top:12px }
-    .hardware section:first-child li:nth-last-child(2) { border-bottom:1px solid var(--line) }
+    .hardware ul { font-size:14px }
 }
 .section-guide {
     position:fixed;
