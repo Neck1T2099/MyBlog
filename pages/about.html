@@ -35,23 +35,71 @@
 <div class="actions"><a class="button" href="pc.html">My PC specs →</a></div>
 </div>
 <section class="faceit" aria-labelledby="stats-title">
-    <div class="stats-heading">
-        <h2 id="stats-title">My FACEIT stats <span>(why not)</span></h2>
-        <a href="https://www.faceit.com/ru/players/NeckI1T" target="_blank" rel="noopener">
-            <img src="../images/myprofilephoto.png" width="30" height="30" alt="">NeckI1T ↗
-        </a>
-    </div>
-    <noscript>Enable JavaScript for match history or open my FACEIT profile above.</noscript>
+    <h2 id="stats-title">My FACEIT stats <span>(why not)</span></h2>
+    <noscript><a href="https://www.faceit.com/ru/players/NeckI1T">NeckI1T on FACEIT ↗</a></noscript>
     <div class="dashboard" hidden>
-        <div class="stats-top">
-            <div class="rank">
-                <div class="eyebrow">CS2 <span> / </span> <span id="rating-label"></span></div>
-                <div id="rating"></div>
-                <div class="rank-state"><b id="level"></b><span id="placements">Calibrating</span></div>
+        <aside class="profile">
+            <a class="identity" href="https://www.faceit.com/ru/players/NeckI1T" target="_blank" rel="noopener">
+                <img id="cover" alt="" referrerpolicy="no-referrer">
+                <div class="profile-grid"></div>
+                <span class="portrait"><img id="avatar" alt="" referrerpolicy="no-referrer"></span>
+                <b id="nickname">NeckI1T</b>
+                <span class="profile-link">FACEIT profile ↗</span>
+            </a>
+            <div class="personal">
+                <b>Member since <time id="joined"></time></b>
+                <span><i class="flag" aria-hidden="true"></i><span id="country"></span></span>
+                <span class="profile-rating"><i class="lvl" id="level"></i> <b id="rating"></b> <span id="rating-label"></span></span>
+                <a href="https://steamcommunity.com/id/necki1t" target="_blank" rel="noopener">
+                    <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="16" cy="8" r="5"/><circle cx="16" cy="8" r="2"/><circle cx="8" cy="17" r="3.5"/>
+                        <path d="m0 13 8 4m0-4 3-5m1 9 5-4"/>
+                    </svg> Steam ↗
+                </a>
             </div>
-            <div class="trend">
+        </aside>
+        <div class="stats-content">
+            <div class="stats-nav" role="group" aria-label="CS2 stats">
+                <span class="cs2">CS2</span>
+                <button aria-pressed="true" aria-controls="overview">Overview</button>
+                <button aria-pressed="false" aria-controls="history">Match history</button>
+            </div>
+            <div id="overview">
+                <div class="team"><span class="flag" aria-label="Netherlands"></span>
+                    <div><b>Rivium Esports</b><small>Joined May 2025</small></div>
+                </div>
+                <details class="season-archive">
+                    <summary>
+                        <div><small>Aug – Dec 2026</small><b>Season 9</b></div>
+                        <div class="season-line"><i class="lvl">9</i> <b>1,826</b> · <span><b>27</b> matches</span> · <span><b>59.3%</b> win rate</span></div>
+                    </summary>
+                    <div class="archive-games">
+                        <div class="form-title"><b>Season 9 results</b><span><b class="win">16 W</b> / <b class="loss">11 L</b></span></div>
+                        <div id="season-nine"></div>
+                    </div>
+                </details>
+                <div class="season">
+                    <small id="season-label">Season 10 stats</small>
+                    <div class="season-info">
+                        <div><i class="lvl" id="season-level"></i><b id="rank-status"></b></div>
+                        <div class="season-line"><span><b id="season-count"></b> matches</span> · <span><b id="season-rate"></b> win rate</span></div>
+                    </div>
+                </div>
+                <div id="placements">
+                    <div class="form-title"><h3>Placement matches</h3><span id="placed-count"></span></div>
+                    <div id="slots"></div>
+                </div>
+            </div>
+            <div id="history" hidden>
+                <div class="history-head"><h3>Match history</h3><span>Latest first</span></div>
+                <div class="match-columns" aria-hidden="true">
+                    <span></span><span>Map</span><span>Score</span><span>K / D / A</span><span>Elo</span><span>Date</span>
+                </div>
+                <div class="match-list"></div>
+            </div>
+            <div class="recent">
                 <div class="trend-title">
-                    <h3>Elo history</h3>
+                    <h3>Recent results</h3>
                     <div class="period" role="group" aria-label="Recent matches">
                         Last
                         <button aria-pressed="true" aria-label="Last 10 matches">10</button>
@@ -59,26 +107,25 @@
                         <button aria-pressed="false" aria-label="Last 30 matches">30</button>
                     </div>
                 </div>
+                <div class="form-title"><span>All seasons · Oldest → Latest</span><b id="record"></b></div>
+                <div id="results" role="group" aria-label="Choose a match"></div>
+                <div class="game-detail" aria-live="polite" aria-atomic="true">
+                    <div><b id="map"></b><time id="played"></time></div>
+                    <div><b id="score"></b><small>Score</small></div>
+                    <div><b id="kda"></b><small>K / D / A</small></div>
+                    <div><b id="change"></b><small id="match-rating"></small></div>
+                    <a id="room" target="_blank" rel="noopener">View match ↗</a>
+                </div>
+
+                <dl class="metrics">
+                    <div><dt>Win rate</dt><dd id="win-rate"></dd></div>
+                    <div><dt>K/D ratio</dt><dd id="kd"></dd></div>
+                    <div><dt>Avg. kills</dt><dd id="avg-kills"></dd></div>
+                    <div><dt>Best streak</dt><dd id="streak"></dd></div>
+                </dl>
+                <h3>Elo history</h3>
                 <div id="plot"></div>
                 <div class="axis"><span id="start-date"></span><span id="missing"></span><span id="end-date"></span></div>
-            </div>
-        </div>
-        <dl class="metrics">
-            <div><dt>Record</dt><dd id="record"></dd></div>
-            <div><dt>Win rate</dt><dd id="win-rate"></dd></div>
-            <div><dt>K/D ratio</dt><dd id="kd"></dd></div>
-            <div><dt>Avg. kills</dt><dd id="avg-kills"></dd></div>
-            <div><dt>Best streak</dt><dd id="streak"></dd></div>
-        </dl>
-        <div class="form-panel">
-            <div class="form-title"><h3>Match history</h3><span>Oldest → Latest</span></div>
-            <div id="results" role="group" aria-label="Choose a match"></div>
-            <div class="game-detail" aria-live="polite" aria-atomic="true">
-                <div><b id="map"></b><time id="played"></time></div>
-                <div><b id="score"></b><small>Score</small></div>
-                <div><b id="kda"></b><small>K / D / A</small></div>
-                <div><b id="change"></b><small id="match-rating"></small></div>
-                <a id="room" target="_blank" rel="noopener">View match ↗</a>
             </div>
         </div>
     </div>

@@ -68,7 +68,7 @@
         byId('change').textContent = m.delta == null ? '—' : sign(m.delta) + ' Elo';
         byId('change').className = tone(m.delta);
         byId('match-rating').textContent = m.elo == null ? 'Elo hidden' : format(m.elo) + ' Elo';
-        byId('room').href = 'https://www.faceit.com/en/cs2/room/' + m.id;
+        byId('room').href = roomUrl(m);
     }
 
     function renderMatches(size, keepId) {
@@ -106,11 +106,77 @@
         selectMatch(index < 0 ? current.length - 1 : index);
     }
 
+    const roomUrl = match => 'https://www.faceit.com/en/cs2/room/' + match.id;
+    function roomLink(match) {
+        const link = document.createElement('a');
+        link.className = tone(match.us - match.them);
+        link.href = roomUrl(match);
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.title = [date(match.date, true), match.map, match.us + ':' + match.them].join(' · ');
+        link.textContent = result(match);
+        return link;
+    }
+
+    function renderHistory() {
+        const list = document.querySelector('.match-list');
+        list.replaceChildren();
+        games.matches.forEach(m => {
+            const link = roomLink(m);
+            const columns = [result(m), m.map, m.us + ' : ' + m.them,
+                m.kills + ' / ' + m.deaths + ' / ' + m.assists,
+                m.elo === null ? 'Placement' : format(m.elo) + ' Elo', date(m.date, true), '↗'];
+            link.replaceChildren(...columns.map(value => {
+                const cell = document.createElement('span');
+                cell.textContent = value;
+                return cell;
+            }));
+            list.append(link);
+        });
+    }
+
+    function renderSeason() {
+        // Season 10 began on Dec 9. Newer placement rows identify later seasons.
+        const matches = games.matches;
+        const firstPlacement = matches.find(m => m.season >= 10);
+        const season = firstPlacement?.season || 10;
+        const reset = matches.findIndex(m => m.season === season && m.placement === 1);
+        const recent = reset >= 0 ? matches.slice(0, reset + 1) :
+            matches.filter(m => m.date >= '2026-12-09');
+        const wins = recent.filter(m => result(m) === 'W').length;
+        const limited = recent.length === matches.length && reset < 0;
+        byId('season-label').textContent = limited ? 'Latest ' + recent.length + ' matches' :
+            'Season ' + season + ' stats';
+        byId('season-count').textContent = recent.length;
+        byId('season-rate').textContent = (recent.length ? wins / recent.length * 100 : 0).toFixed(1) + '%';
+        byId('season-level').textContent = player.calibrating ? '?' : player.level;
+        byId('season-level').classList.toggle('unranked', player.calibrating);
+        byId('rank-status').textContent = player.calibrating ? 'Unranked' : format(player.elo) + ' Elo';
+        byId('placements').hidden = !player.calibrating;
+        const placements = recent.filter(m => m.season === season && m.placement);
+        byId('placed-count').textContent = placements.length + ' / 10';
+        byId('slots').replaceChildren(...Array.from({ length:10 }, (_, i) => {
+            const match = placements.find(m => m.placement === i + 1);
+            if (match) return roomLink(match);
+            const empty = document.createElement('span');
+            empty.textContent = i + 1;
+            return empty;
+        }));
+    }
+
     function renderPlayer() {
+        byId('nickname').textContent = player.nickname;
+        byId('avatar').src = player.avatar || '../images/myprofilephoto.png';
+        if (player.cover) byId('cover').src = player.cover;
+        byId('joined').textContent = date(player.joined, true);
+        byId('joined').dateTime = player.joined;
+        const region = player.country.toUpperCase();
+        byId('country').textContent = new Intl.DisplayNames('en', { type:'region' }).of(region);
+        document.querySelector('.personal .flag').hidden = region !== 'NL';
         byId('rating-label').textContent = player.calibrating ? 'Last Elo' : 'Elo';
         byId('rating').textContent = format(player.elo);
-        byId('level').textContent = (player.calibrating ? 'Last level ' : 'Level ') + player.level;
-        byId('placements').hidden = !player.calibrating;
+        byId('level').textContent = player.level;
+        byId('level').title = 'Skill level ' + player.level;
     }
 
     function checked(savedOnly) {
@@ -127,15 +193,19 @@
             if (!response.ok) throw new Error('Stats unavailable');
             const data = await response.json();
             if (data.player && data.player.checked >= player.checked) {
-                player = data.player;
+                player = { ...player, ...data.player };
                 renderPlayer();
             }
             if (data.games && data.games.checked >= games.checked) {
                 const changed = JSON.stringify(games.matches) !== JSON.stringify(data.games.matches);
                 const id = selected === current.length - 1 ? null : current[selected].id;
                 games = data.games;
-                if (changed) renderMatches(count, id);
+                if (changed) {
+                    renderMatches(count, id);
+                    renderHistory();
+                }
             }
+            renderSeason();
             checked(!data.games || !data.player);
         } catch {
             checked(true);
@@ -165,7 +235,19 @@
         tip.style.top = point && point.offsetTop < plot.clientHeight / 2 ? '56%' : '0';
     });
     plot.addEventListener('pointerleave', () => tip.remove());
+    window.addEventListener('resize', () => tip.remove());
+    const tabs = document.querySelectorAll('.stats-nav button');
+    tabs.forEach(tab => tab.onclick = () => {
+        tabs.forEach(other => {
+            other.setAttribute('aria-pressed', other === tab);
+            byId(other.getAttribute('aria-controls')).hidden = other !== tab;
+        });
+    });
+    // Keep the completed season available after it drops off the rolling feed.
+    byId('season-nine').replaceChildren(...saved.games.matches.slice(0, 27).reverse().map(roomLink));
     renderPlayer();
+    renderHistory();
+    renderSeason();
     renderMatches(count);
     checked(true);
     dashboard.hidden = false;

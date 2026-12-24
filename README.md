@@ -16,6 +16,8 @@ Clone the repository and open `index.html` in a browser. The site uses plain HTM
 
 The About page opens with a dated snapshot. On Vercel, `/api/faceit` checks the [NeckI1T profile](https://www.faceit.com/ru/players/NeckI1T) and [public CS2 match history](https://faceitanalyser.com/matches/NeckI1T/cs2). The page requests updates on load and every 15 minutes while visible. Upstream updates can lag. If a source is unavailable, the page marks the data as saved.
 
+The profile uses the FACEIT avatar and cover. Season 9 and the team membership are from the supplied profile snapshot. The current view uses the latest 30 games and labels the window when the season extends beyond it. Match history links directly to the FACEIT rooms.
+
 Select the last 10, 20, or 30 games. Each W or L opens that match's details. K/D uses total kills divided by total deaths in the selected games. Placement games count toward the record but have gaps in the graph when Elo is hidden.
 
 To check the data sources locally, run `node -e "const f=require('./lib/faceit.js'); Promise.all([f.profile(),f.history()]).then(console.log)"` with Node.js 22 or newer. If the history table changes, update `parseMatches` in `lib/faceit.js`.
