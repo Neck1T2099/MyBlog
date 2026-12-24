@@ -10,7 +10,11 @@ I’m Nick. This is where I share my projects, PC setup, and game that I’m bui
 
 ## Run locally
 
-Clone the repository and open `index.html` in a browser. The site uses plain HTML, CSS, and JavaScript. No build step or dependencies are required.
+Clone the repository and serve the root folder with a static HTTP server. For example, run `python -m http.server 8000 --bind 127.0.0.1` and open [localhost](http://127.0.0.1:8000/). No build step is required.
+
+## PC hardware
+
+Select a component in [My PC](https://my-blog-zeta-two-43.vercel.app/pages/about.html#pc) to rotate and zoom in. The viewer loads [Three.js](scripts/vendor/three.LICENSE.txt) and the selected component’s [product photos](images/pc/SOURCES.md) on demand. Opening the HTML directly or using a browser without WebGL shows static previews.
 
 ## FACEIT dashboard
 
@@ -31,6 +35,7 @@ To check the data sources locally, run `node -e "const f=require('./lib/faceit.j
 | `index.html` | Homepage, greeting, and featured project |
 | `pages/` | About me, Blog, Projects, and Contacts |
 | `styles/style.css` | Layout, colors, and responsive styles |
+| `styles/parts.css`, `scripts/parts.js`, `scripts/pc-models.js` | Component list, viewer controls, and 3D geometry |
 | `styles/faceit.css`, `scripts/faceit.js` | Dashboard layout, rating chart, and match selector |
 | `scripts/faceit-snapshot.js` | Offline fallback with original check times |
 | `scripts/script.js` | Optional greeting saved in the browser |

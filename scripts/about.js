@@ -32,7 +32,7 @@
 
     // Let visitors read tall sections before snapping to the next one.
     function destination(delta, target) {
-        if (target.closest('.match-list') || !delta) return null;
+        if (document.querySelector('dialog[open]') || target.closest('.match-list') || !delta) return null;
         if (delta > 0) {
             return sections.find(section => {
                 const distance = section.offsetTop - scrollY;

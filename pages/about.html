@@ -11,7 +11,9 @@
     <script defer src="../scripts/transitions.js"></script>
     <script defer src="../scripts/faceit-snapshot.js"></script>
     <script defer src="../scripts/faceit.js"></script>
-    <script defer src="../scripts/about.js?v=3"></script>
+    <script defer src="../scripts/about.js?v=4"></script>
+    <script defer src="../scripts/parts.js"></script>
+    <link rel="stylesheet" href="../styles/parts.css">
 </head>
 <body>
 <header id="top">
@@ -40,16 +42,62 @@
     <h2 id="pc-title">My PC specs<em>.</em></h2>
     <div class="setup">
         <section class="hardware">
-            <h3>Components</h3>
+            <div class="parts-title"><h3>Components</h3><span>Select to view in 3D</span></div>
             <ul>
-                <li><strong>CPU:</strong> i7-14700K 5.5 GHz</li>
-                <li><strong>Cooling:</strong> Rog Ryujin III 240mm</li>
-                <li><strong>DRAM:</strong> Corsair 64 GB DDR5 6000 MHz</li>
-                <li><strong>GPU:</strong> Asus TUF RTX 4070 TIS</li>
-                <li><strong>Motherboard:</strong> Rog Strix Z790-F</li>
-                <li><strong>SSD:</strong> Samsung Pro990 2 TB</li>
-                <li><strong>HDD:</strong> 2 TB</li>
-                <li><strong>Power Supply:</strong> Rog Thor 1200W</li>
+                <li>
+                    <button class="part" data-part="cpu" data-details="20 cores · 28 threads · LGA 1700" aria-haspopup="dialog">
+                        <span><strong>CPU</strong> <span class="part-name">Intel Core i7-14700K</span></span>
+                        <img src="../images/pc/cpu.webp" width="100" height="62" loading="lazy" alt="">
+                    </button>
+                </li>
+                <li>
+                    <button class="part" data-part="cooler" data-details="240 mm radiator · 2 × 120 mm fans" aria-haspopup="dialog">
+                        <span><strong>Cooling</strong> <span class="part-name">ROG Ryujin III White · 240 mm</span></span>
+                        <img src="../images/pc/cooler.webp" width="100" height="62" loading="lazy" alt="">
+                    </button>
+                </li>
+                <li>
+                    <button class="part" data-part="ram" data-details="4 × 16 GB · Rated 6000 MT/s · Configured 4200 MT/s" aria-haspopup="dialog">
+                        <span><strong>Memory</strong> <span class="part-name">Corsair Vengeance RGB DDR5 · 64 GB</span></span>
+                        <img src="../images/pc/ram.webp" width="100" height="62" loading="lazy" alt="">
+                    </button>
+                </li>
+                <li>
+                    <button class="part" data-part="gpu" data-details="White Edition · 16 GB GDDR6X" aria-haspopup="dialog">
+                        <span><strong>GPU</strong> <span class="part-name">ASUS TUF RTX 4070 Ti SUPER</span></span>
+                        <img src="../images/pc/gpu.webp" width="100" height="62" loading="lazy" alt="">
+                    </button>
+                </li>
+                <li>
+                    <button class="part" data-part="board" data-details="Intel Z790 · ATX · DDR5" aria-haspopup="dialog">
+                        <span><strong>Motherboard</strong> <span class="part-name">ROG Strix Z790-F Gaming WiFi</span></span>
+                        <img src="../images/pc/board.webp" width="100" height="62" loading="lazy" alt="">
+                    </button>
+                </li>
+                <li>
+                    <button class="part" data-part="nvme" data-details="M.2 2280 · PCIe 4.0 ×4" aria-haspopup="dialog">
+                        <span><strong>NVMe SSD</strong> <span class="part-name">Samsung 990 PRO · 2 TB</span></span>
+                        <img src="../images/pc/nvme.webp" width="100" height="62" loading="lazy" alt="">
+                    </button>
+                </li>
+                <li>
+                    <button class="part" data-part="sata" data-details="2.5″ · SATA III" aria-haspopup="dialog">
+                        <span><strong>SATA SSD</strong> <span class="part-name">Kingston A400 · 480 GB</span></span>
+                        <img src="../images/pc/sata.webp" width="100" height="62" loading="lazy" alt="">
+                    </button>
+                </li>
+                <li>
+                    <button class="part" data-part="hdd" data-details="WD20EZAZ · 3.5″ · SATA" aria-haspopup="dialog">
+                        <span><strong>HDD</strong> <span class="part-name">WD Blue · 2 TB</span></span>
+                        <img src="../images/pc/hdd.webp" width="100" height="62" loading="lazy" alt="">
+                    </button>
+                </li>
+                <li>
+                    <button class="part" data-part="psu" data-details="Illustrated with the Thor 1200W Platinum" aria-haspopup="dialog">
+                        <span><strong>Power supply</strong> <span class="part-name">ROG Thor · 1200 W</span></span>
+                        <img src="../images/pc/psu.webp" width="100" height="62" loading="lazy" alt="">
+                    </button>
+                </li>
             </ul>
         </section>
         <video class="pc-video" width="608" height="848" preload="metadata" aria-label="My PC setup" src="../images/video_2025-08-19_20-12-28.mp4" controls muted loop playsinline></video>
@@ -158,5 +206,26 @@
     <span class="scroll-hint" aria-hidden="true"></span>
     <a href="#faceit">FACEIT</a>
 </aside>
+<dialog id="part-viewer" aria-labelledby="part-title">
+    <div class="viewer-heading">
+        <div><small id="part-type"></small><h2 id="part-title"></h2></div>
+        <button type="button" aria-label="Close preview" id="close-part" autofocus>×</button>
+    </div>
+    <p id="part-info"></p>
+    <div class="stage">
+        <img id="preview" alt="">
+        <canvas id="model" hidden tabindex="0" aria-label="3D model. Drag or use arrow keys to rotate."></canvas>
+    </div>
+    <div class="model-tools">
+        <button aria-label="Previous component" id="prev-part">←</button>
+        <div id="zoom-controls" hidden>
+            <button aria-label="Zoom out" id="zoom-out">−</button>
+            <button id="reset-part">Reset</button>
+            <button aria-label="Zoom in" id="zoom-in">+</button>
+        </div>
+        <button aria-label="Next component" id="next-part">→</button>
+    </div>
+    <div id="part-hint" role="status"></div>
+</dialog>
 </body>
 </html>
