@@ -258,21 +258,66 @@ window.createPartsViewer = function (canvas, source) {
         contacts(-1.46,-2.63,-.55,24,.098,.145);
     }
     function psu() {
-        box(0,0,0,4.8,4,2.33,0x1d2129,.11);
-        skin('psu',[144,49,394,110,299,239,8,133],0,0,1.175,4.8,4);
-        for(let i=0;i<11;i++) box(0,-.96+i*.19,1.194,3.3,.018,.024,dark).rotation.z=.52;
-        skin('psu',[8,134,296,241,284,350,22,244],0,-2.04,0,4.76,2.31).rotation.x=Math.PI/2;
-        skin('psu',[298,237,392,112,375,215,287,345],2.44,0,0,4,2.31).rotation.set(0,Math.PI/2,Math.PI/2,'YXZ');
-        for(let j=0;j<3;j++) for(let i=0;i<6;i++)
-            box(-2.4,-1.42+i*.57,.73-j*.65,.1,.48,.42,black);
-        label('ROG THOR   1200W',0,0,-1.18,3.87,.42).rotation.y=Math.PI;
+        // ROG-THOR-1200P2-GAMING, 190 × 150 × 86 mm. The OLED faces +Z.
+        const w=5.7, d=4.5, h=2.58;
+        box(0,0,0,w,h,d,0x212126,.01);
+        skin('thor-display',[63,133,348,264],0,0,2.255,w,h);
+        skin('thor-back',[292,153,51,100,116,65,346,114],0,0,-2.255,w,h).rotation.y=Math.PI;
+        skin('thor-base',[89,59,325,357],0,-1.295,0,d,w).rotation.set(Math.PI/2,0,Math.PI/2);
+
+        // Raise the diagonal grille bars above the photographed fan.
+        group(0,1.295,0,()=>{
+            skin('thor-grille',[66,110,332,319],0,0,0,w,d);
+            for(let i=-1;i<=13;i++) {
+                const x=67.4+22.64*i;
+                const edge=(u,top)=>{
+                    const v=top ? Math.max(110,210+(u-332)/1.242) : Math.min(319,210+(u-66)/1.242);
+                    return [u-1.242*(v-210),v];
+                };
+                const path=new T.Shape();
+                const points=[edge(x,true),edge(x+8.8,true),edge(x+8.8,false),edge(x,false)];
+                for(const [j,[u,v]] of points.entries()) {
+                    const X=((u-66)/266-.5)*w, Y=(.5-(v-110)/209)*d;
+                    if(j===0) path.moveTo(X,Y);
+                    else path.lineTo(X,Y);
+                }
+                path.closePath();
+                const bar=new T.ExtrudeGeometry(path,{depth:.031,bevelEnabled:false});
+                const {position,uv}=bar.attributes;
+                for(let j=0;j<position.count;j++) {
+                    uv.setXY(j,(199+266*position.getX(j)/w)/400,(185.5+209*position.getY(j)/d)/400);
+                }
+                add(bar,new T.MeshBasicMaterial({map:textures['thor-grille']}),0,0,0);
+            }
+        }).rotation.x=-Math.PI/2;
+
+        function endPanel(key,side,l,t,r,b,details) {
+            group(side*2.855,0,0,()=>{
+                skin(key,[l,t,r,b],0,0,0,d,h);
+                for(const [u,v,a,bottom] of details) {
+                    const x=((u+a-2*l)/(2*(r-l))-.5)*d;
+                    const y=(.5-(v+bottom-2*t)/(2*(b-t)))*h;
+                    const width=(a-u)*d/(r-l),height=(bottom-v)*h/(b-t);
+                    box(x,y,.026,width,height,.052,black);
+                    skin(key,[u,v,a,bottom],x,y,.054,width,height);
+                }
+            }).rotation.y=side*Math.PI/2;
+        }
+        const ports=[];
+        for(const y of [154,193,232]) {
+            for(const x of [83,130,177]) ports.push([x,y,x+(x===177&&y===232?48:39),y+23]);
+            if(y<232) for(const x of [233,263,293]) ports.push([x,y,x+29,y+23]);
+        }
+        ports.push([236,232,320,255]);
+        endPanel('thor-ports',1,50,118,355,292,ports);
+        endPanel('thor-inlet',-1,49,124,347,293,[[192,184,220,211],[234,186,263,227],[268,182,331,230]]);
     }
     const parts = {
         cpu:[cpu,-.45,.42,.25], cooler:[cooler,.19,-.36,.13],
         ram:[ram,.61,-.48,.08], gpu:[gpu,.38,-.46,.09],
         board:[board,-.17,-.28,.08], nvme:[nvme,-.52,-.4,.21],
         sata:[sata,-.54,.38,.16], hdd:[hdd,-.55,.31,-.42],
-        psu:[psu,-.74,-.48,.09]
+        psu:[psu,.36,-.5,0]
     };
 
     function clear() {
@@ -289,9 +334,10 @@ window.createPartsViewer = function (canvas, source) {
     }
     const loader = new T.TextureLoader();
     async function load(id, current = () => true) {
-        const keys = id === 'gpu' ? ['gpu','back','io'] : [id];
+        const keys = id === 'psu' ? ['thor-display','thor-back','thor-ports','thor-inlet','thor-base','thor-grille']
+            : id === 'gpu' ? ['gpu','back','io'] : [id];
         const images = await Promise.all(keys.map(async key => {
-            const ext = ['cpu','hdd','sata'].includes(key) ? '.jpeg' : '.png';
+            const ext = key.startsWith('thor-') ? '.webp' : ['cpu','hdd','sata'].includes(key) ? '.jpeg' : '.png';
             const texture = await loader.loadAsync(source(key+ext));
             texture.colorSpace = T.SRGBColorSpace;
             texture.anisotropy = 4;

@@ -1,6 +1,6 @@
 # PC model references
 
-The viewer maps product photographs onto custom geometry. Dimensions and unseen surfaces are approximate. The power supply uses a Platinum reference because the exact revision is unknown. The WebP previews are renders of these models.
+The viewer maps product photographs onto custom geometry. Dimensions and unseen surfaces are approximate. The WebP previews are renders of these models.
 
 The photographs and trademarks belong to their respective owners.
 
@@ -14,4 +14,4 @@ The photographs and trademarks belong to their respective owners.
 - [Samsung 990 PRO (R2Play)](https://r2play.com.ua/content/images/50/1728x551l80nn0/ssd-nakopychuvach-samsung-990-pro-2-tb-mz-v9p2t0bw-79249580844700.png)
 - [Kingston A400 (Pana Compu)](https://cdn.panacompu.com/cdn-img/pv/kingston-a400-ssd-2-5inch-front-view.jpg)
 - [WD Blue WD20EZAZ (WizeMart)](https://wizemart.ru/images/item/81/72/zhestkiy_disk_western_digital_wd_blue_2_tb_wd20ezaz-4512535pic1.jpeg)
-- [ROG Thor 1200W Platinum (ASUS)](https://dlcdnwebimgs.asus.com/gain/684DD066-82FC-4C2B-A0DB-7957EA004D40/w800)
+- [ROG Thor 1200W Platinum II (ASUS gallery)](https://rog.asus.com/power-supply-units/rog-thor/rog-thor-1200p2-gaming-model/gallery/) — images 2, 4, 9, 10, 11 and 13, covering all six faces
