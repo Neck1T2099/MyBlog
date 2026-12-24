@@ -39,7 +39,7 @@ p { color:#d5d1e4; font-size:clamp(18px,1.52vw,22px); max-width:43ch }
 .actions .button:hover { background:#ddcdff; color:var(--ink) }
 .cards a:after { content:"↗"; margin-left:auto; align-self:flex-start; font-size:21px }
 .cards h2 { color:white; font-size:22px; margin-bottom:4px }
-svg { flex:none; width:54px; padding:12px; stroke:var(--accent); stroke-width:1.7; fill:none; background:#302348; border-radius:12px }
+.game-icon { flex:none; object-fit:contain; image-rendering:pixelated }
 .cards article { grid-column:1 / -1 }
 .inner h1 { font-size:60px; margin-bottom:36px }
 .setup { display:grid; grid-template-columns:1fr 1fr; gap:32px }
