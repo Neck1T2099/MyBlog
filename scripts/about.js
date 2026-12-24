@@ -3,12 +3,28 @@
     const stats = document.querySelector('#faceit');
     const copy = document.querySelector('.intro-copy');
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const guide = document.querySelector('.section-guide');
+    const links = guide.querySelectorAll('a');
+    let active;
+
+    function updateGuide() {
+        const index = stats.getBoundingClientRect().top <= innerHeight / 2 ? 1 : 0;
+        if (index === active) return;
+        active = index;
+        links[1 - index].removeAttribute('aria-current');
+        links[index].setAttribute('aria-current', 'location');
+        guide.classList.toggle('at-stats', index === 1);
+        guide.querySelector('.scroll-hint').textContent = index ? 'Scroll up' : 'Scroll down';
+    }
 
     function fitIntro() {
         document.documentElement.style.setProperty('--header-height', header.offsetHeight + 'px');
     }
     fitIntro();
     new ResizeObserver(fitIntro).observe(header);
+    updateGuide();
+    window.addEventListener('scroll', updateGuide, { passive:true });
+    window.addEventListener('resize', updateGuide);
 
     // Only snap across the introduction. Long pages and match lists scroll normally.
     function destination(delta, target) {
