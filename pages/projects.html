@@ -6,6 +6,9 @@
     <title>Projects · Nick’s Blog</title>
     <link rel="icon" type="image/jpeg" sizes="64x64" href="../images/github-avatar.jpg">
     <link rel="stylesheet" href="../styles/style.css">
+    <link rel="stylesheet" href="../styles/banners.css">
+    <script defer src="../scripts/banners.js"></script>
+    <script defer src="../scripts/landscape.js"></script>
     <script src="../scripts/theme.js"></script>
     <script defer src="../scripts/transitions.js"></script>
 </head>
@@ -25,14 +28,17 @@
         </div>
     </div>
 </header>
-<main class="wrap inner">
-<h1>Projects<em>.</em></h1>
-<div class="cards">
-    <a href="curtu.html">
-        <img class="game-icon" src="../images/curtu.png" width="64" height="64" alt="">
-        <div><h2>Curtu Simulator <span class="status">Active</span></h2>Very busy with that one.</div>
-    </a>
-</div>
+<main>
+    <div class="banner">
+        <canvas data-scene="projects" aria-hidden="true"></canvas>
+        <div class="wrap"><h1>Projects<em>.</em></h1></div>
+    </div>
+    <div class="wrap cards">
+        <a href="curtu.html">
+            <img class="game-icon" src="../images/curtu.png" width="64" height="64" alt="">
+            <div><h2>Curtu Simulator <span class="status">Active</span></h2>Very busy with that one.</div>
+        </a>
+    </div>
 </main>
 </body>
 </html>

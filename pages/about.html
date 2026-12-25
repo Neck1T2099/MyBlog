@@ -14,6 +14,9 @@
     <script defer src="../scripts/about.js?v=4"></script>
     <script defer src="../scripts/parts.js"></script>
     <link rel="stylesheet" href="../styles/parts.css">
+    <link rel="stylesheet" href="../styles/banners.css">
+    <script defer src="../scripts/banners.js"></script>
+    <script defer src="../scripts/landscape.js"></script>
 </head>
 <body>
 <header id="top">
@@ -31,14 +34,15 @@
         </div>
     </div>
 </header>
-<main class="wrap inner about">
-<section class="about-intro" aria-labelledby="about-title">
-    <div class="intro-copy">
+<main class="inner biography">
+<section class="about-intro banner" aria-labelledby="about-title">
+    <canvas data-scene="rotterdam" aria-hidden="true"></canvas>
+    <div class="wrap about intro-copy">
         <h1 id="about-title">About me<em>.</em></h1>
-        <p>Hi, I’m Mykyta Vasiukov. I’m 22 and based in Rotterdam. I’m currently working on my game, <a href="projects.html">Curtu Simulator</a>.</p>
+        <p>Hi, I’m Mykyta Vasiukov. I’m 22 and based in Rotterdam. I’m currently working on my game, <a href="curtu.html">Curtu Simulator</a>.</p>
     </div>
 </section>
-<section class="pc" id="pc" aria-labelledby="pc-title">
+<section class="wrap about pc" id="pc" aria-labelledby="pc-title">
     <h2 id="pc-title">My PC specs<em>.</em></h2>
     <div class="setup">
         <section class="hardware">
@@ -103,7 +107,7 @@
         <video class="pc-video" width="608" height="848" preload="metadata" aria-label="My PC setup" src="../images/video_2025-08-19_20-12-28.mp4" controls muted loop playsinline></video>
     </div>
 </section>
-<section class="faceit" id="faceit" aria-labelledby="stats-title">
+<section class="wrap about faceit" id="faceit" aria-labelledby="stats-title">
     <h2 id="stats-title">My FACEIT stats <span>(why not)</span></h2>
     <noscript><a href="https://www.faceit.com/ru/players/NeckI1T">NeckI1T on FACEIT ↗</a></noscript>
     <div class="dashboard" hidden>

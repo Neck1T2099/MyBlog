@@ -6,6 +6,9 @@
     <title>Blog · Nick’s Blog</title>
     <link rel="icon" type="image/jpeg" sizes="64x64" href="../images/github-avatar.jpg">
     <link rel="stylesheet" href="../styles/style.css">
+    <link rel="stylesheet" href="../styles/banners.css">
+    <script defer src="../scripts/banners.js"></script>
+    <script defer src="../scripts/landscape.js"></script>
     <script src="../scripts/theme.js"></script>
     <script defer src="../scripts/transitions.js"></script>
 </head>
@@ -25,9 +28,14 @@
         </div>
     </div>
 </header>
-<main class="wrap inner">
-<h1>Blog<em>.</em></h1>
-<p>My first post is coming soon. In the meantime, take a look at <a href="projects.html">my projects →</a></p>
+<main>
+    <div class="banner journal">
+        <canvas data-scene="blog" aria-hidden="true"></canvas>
+        <div class="wrap">
+            <h1>Blog<em>.</em></h1>
+            <p>My first post is coming soon. In the meantime, take a look at <a href="projects.html">my projects →</a></p>
+        </div>
+    </div>
 </main>
 </body>
 </html>

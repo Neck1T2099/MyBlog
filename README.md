@@ -40,6 +40,7 @@ To check the data sources locally, run `node -e "const f=require('./lib/faceit.j
 | `scripts/faceit-snapshot.js` | Offline fallback with original check times |
 | `scripts/script.js` | Optional greeting saved in the browser |
 | `scripts/landscape.js` | Animated pixel art sky, forest, and lake |
+| `scripts/banners.js`, `styles/banners.css` | Page illustrations and responsive banner layouts |
 | `scripts/theme.js` | Browser color scheme and per-tab theme switch |
 | `scripts/transitions.js` | Page transitions that respect reduced motion preferences |
 | `images/` | Avatar, social icons, and setup video |

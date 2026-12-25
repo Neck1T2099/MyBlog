@@ -1,0 +1,54 @@
+.banner {
+    position:relative;
+    isolation:isolate;
+    display:grid;
+    align-items:center;
+    min-height:clamp(265px,25vw,390px);
+    padding:38px 0;
+}
+.banner canvas { height:100%; inset:0 }
+.banner::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    background:linear-gradient(90deg,var(--ink) 2%,color-mix(in srgb,var(--ink) 82%,transparent) 27%,transparent 62%),
+               linear-gradient(transparent 84%,var(--ink));
+}
+.banner h1 { margin:0; font-size:clamp(48px,6vw,82px) }
+.banner p { margin-top:18px; max-width:min(34vw,41ch) }
+.banner p a { color:var(--accent) }
+.banner + .cards { padding:32px 0 72px }
+.banner + .instagram { margin-block:clamp(28px,6vh,80px) }
+.journal { min-height:clamp(350px,34vw,540px) }
+.compact { min-height:clamp(165px,15vw,245px); margin-bottom:18px }
+.compact .project-title { max-width:960px }
+.compact h1 { font-size:clamp(23px,5vw,52px) }
+.compact::after {
+    background:linear-gradient(90deg,var(--ink),color-mix(in srgb,var(--ink) 88%,transparent) 43%,transparent 66%),
+               linear-gradient(transparent 78%,var(--ink));
+}
+.biography { padding:0 }
+.about-intro {
+    min-height:calc(100dvh - var(--header-height,83px));
+    text-align:left;
+}
+.about-intro::after {
+    background:linear-gradient(90deg,var(--ink),color-mix(in srgb,var(--ink) 93%,transparent) 37%,transparent 58%,transparent 83%,var(--ink)),
+               linear-gradient(transparent 78%,var(--ink));
+}
+.about-intro canvas { max-height:min(650px,50vw); margin:auto; mask-image:linear-gradient(transparent,#000 13%,#000 82%,transparent) }
+.about-intro .intro-copy { margin-block:auto }
+.about-intro .intro-copy h1 { font-size:clamp(45px,5.5vw,78px); margin:0 }
+@media (max-width:850px) {
+    .banner { min-height:0; padding:34px 0 234px; --art:235px }
+    .banner canvas { inset:auto 0 0; height:var(--art); max-height:none; mask-image:linear-gradient(transparent,#000 20%,#000 84%,transparent) }
+    .banner::after { display:none }
+    .banner h1 { font-size:44px }
+    .banner p { max-width:42ch; margin-top:12px }
+    .about-intro { min-height:calc(100dvh - var(--header-height,108px)); padding-bottom:clamp(230px,40dvh,350px); --art:clamp(240px,44dvh,380px) }
+    .about-intro .intro-copy p { max-width:min(42ch,calc(100% - 24px)) }
+    .compact { padding:24px 0 148px; --art:148px; margin-bottom:14px }
+    .compact h1 { font-size:clamp(23px,6.6vw,42px) }
+    .banner + .cards { padding-top:20px }
+}

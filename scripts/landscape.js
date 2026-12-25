@@ -1,9 +1,12 @@
 // The scene shares its daylight value with the page's CSS transition.
 (() => {
-    const canvas = document.querySelector('.hero canvas');
+    const canvas = document.querySelector('.hero canvas, .banner canvas');
+    const scene = canvas.dataset.scene;
+    const city = scene === 'rotterdam' || scene === 'curtu';
     const ctx = canvas.getContext('2d', { alpha: false });
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    const height = 220, shore = 174, moonY = 79;
+    const height = 220, shore = 174;
+    const moonY = scene === 'projects' ? 57 : scene === 'rotterdam' ? 66 : 79;
     let width, center, night, day, stars, clouds;
 
     function randomSequence(seed) {
@@ -41,7 +44,7 @@
         const ridges = light
             ? ['#c78e6a', '#bd8680', '#70898d', '#406f72']
             : ['#8650a0', '#533580', '#342363', '#201845'];
-        ridges.forEach((color, i) => {
+        if (!city) ridges.forEach((color, i) => {
             hills.fillStyle = color;
             let noise = 0;
             for (let x = 0; x < width; x++) {
@@ -77,7 +80,13 @@
                 pine(trees, x, y, Math.round(Math.min(86, (d - 50) * .68) * (.25 + .75 * random())));
             }
         }
-        return { sky: sky.canvas, hills: hills.canvas, water: water.canvas, trees: trees.canvas };
+        const layers = { sky: sky.canvas, hills: hills.canvas, water: water.canvas, trees: trees.canvas };
+        if (scene) {
+            const detail = layer();
+            window.drawBanner(scene, {detail, water, width, center, light, random:randomSequence(921)});
+            layers.detail = detail.canvas;
+        }
+        return layers;
     }
 
     function drawStars(t, opacity) {
@@ -142,7 +151,7 @@
 
     function drawSky(t, light) {
         if (light < 1) drawStars(t, 1 - light);
-        const y = Math.round(moonY - light * 20 + 10 * Math.sin(light * Math.PI));
+        const y = Math.round(moonY - light * (scene ? 11 : 20) + 10 * Math.sin(light * Math.PI));
         const glow = ctx.createRadialGradient(center, y, 18, center, y, 112);
         glow.addColorStop(0, `rgba(255,${167 + light * 22},${207 - light * 112},.56)`);
         glow.addColorStop(1, 'rgba(255,153,140,0)');
@@ -181,7 +190,7 @@
                 ctx.drawImage(image, 0, y, width, 1, ripple - 3, y, width + 6, 1);
             }
         });
-        paint('trees', image => {
+        if (!city) paint('trees', image => {
             // Shift the tops by about one pixel, keeping the roots fixed.
             const wind = 1.1 * Math.sin(t * .85) + .42 * Math.sin(t * 1.7);
             for (let y = 60; y < 160; y += 4) {
@@ -190,12 +199,21 @@
             }
             ctx.drawImage(image, 0, 160, width, 60, -2, 160, width + 4, 60);
         });
+        if (scene) {
+            paint('detail', full);
+            window.drawBannerHighlights(scene, ctx, center, t);
+        }
     }
 
     function resize() {
         canvas.height = height;
         width = canvas.width = Math.round(height * canvas.clientWidth / canvas.clientHeight);
         center = Math.floor(width * .746);
+        if (scene) {
+            // Reserve room beside the moon for the page's main illustration.
+            const anchor = width * (canvas.clientWidth <= 850 ? .51 : .69);
+            center = Math.round(anchor - Math.min(68, width * .14));
+        }
         night = scenery(false);
         day = scenery(true);
         const random = randomSequence(23);
