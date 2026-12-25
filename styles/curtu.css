@@ -1,0 +1,62 @@
+.project {
+    max-width:960px;
+    padding:clamp(24px,4vh,48px) 0 72px;
+}
+.project-title {
+    display:flex;
+    align-items:center;
+    gap:clamp(8px,1.4vw,18px);
+    margin-bottom:clamp(18px,3vh,30px);
+}
+.project-title h1 {
+    margin:0;
+    font-size:clamp(23px,6.6vw,54px);
+    letter-spacing:-.05em;
+}
+.project-title .game-icon { width:clamp(36px,10vw,64px); height:auto }
+.intro-video { position:relative }
+.intro-video video {
+    display:block;
+    height:auto;
+    max-height:none;
+    background:#090814;
+    box-shadow:0 12px 36px #0003;
+}
+.intro-video video:fullscreen { height:100%; border-radius:0 }
+.intro-video button {
+    position:absolute;
+    inset:0;
+    width:100%;
+    max-width:none;
+    border:0;
+    padding:0;
+    border-radius:14px;
+    background:transparent;
+    color:white;
+}
+.intro-video svg {
+    display:block;
+    margin:auto;
+    width:clamp(48px,8vw,76px);
+    border:2px solid #ffffffce;
+    border-radius:50%;
+    background:#100e22b8;
+    fill:currentColor;
+    box-shadow:0 4px 24px #100e2266;
+}
+.intro-video button:is(:hover,:focus-visible) svg { background:var(--ink); color:var(--accent) }
+.intro-video span {
+    position:absolute;
+    bottom:5%;
+    right:3%;
+    border-radius:5px;
+    background:#090814ce;
+    padding:2px 8px;
+    font-size:14px;
+}
+.devlog { margin-top:clamp(28px,5vh,52px) }
+.devlog h2 { font-size:clamp(24px,4vw,32px); letter-spacing:-.04em }
+.devlog p { margin-top:6px; max-width:none; font-size:17px }
+@media (max-width:360px) {
+    .project-title .game-icon { display:none }
+}

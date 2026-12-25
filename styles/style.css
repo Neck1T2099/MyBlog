@@ -65,7 +65,7 @@ p { color:var(--muted); font-size:clamp(18px,1.52vw,22px); max-width:43ch }
 .cards a:after { content:"↗"; margin-left:auto; align-self:flex-start; font-size:21px }
 .cards h2 { color:var(--text); font-size:22px; margin-bottom:4px }
 .game-icon { flex:none; object-fit:contain; image-rendering:pixelated }
-.cards article { grid-column:1 / -1 }
+.cards > :only-child { grid-column:1 / -1 }
 .inner h1 { font-size:60px; margin-bottom:36px }
 .instagram {
     display:grid;
@@ -110,7 +110,7 @@ strong { color:var(--accent) }
 .day .theme-toggle svg { transform:rotate(360deg) }
 .theme-toggle .moon, .day .theme-toggle .sun { opacity:0 }
 .day .theme-toggle .moon { opacity:1 }
-.cards article h2 { display:flex; flex-wrap:wrap; gap:4px 14px; align-items:center }
+.cards h2 { display:flex; flex-wrap:wrap; gap:4px 14px; align-items:center }
 .status {
     display:inline-flex;
     align-items:center;
@@ -143,8 +143,8 @@ strong { color:var(--accent) }
     .header-actions { gap:7px; --toggle-size:38px }
     .github { padding:7px 10px; font-size:14px }
 
-    .cards article h2 { font-size:19px; column-gap:9px }
-    .cards article { padding:16px 12px }
+    .cards h2 { font-size:19px; column-gap:9px }
+    .cards :is(a, article) { padding:16px 12px }
     .game-icon { width:48px; height:48px }
     .status { padding:2px 7px; font-size:12px }
 }

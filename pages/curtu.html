@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Curtu Simulator · Nick’s Blog</title>
+    <link rel="icon" type="image/jpeg" sizes="64x64" href="../images/github-avatar.jpg">
+    <link rel="stylesheet" href="../styles/style.css">
+    <link rel="stylesheet" href="../styles/curtu.css">
+    <script src="../scripts/theme.js"></script>
+    <script defer src="../scripts/transitions.js"></script>
+</head>
+<body>
+<header>
+    <div class="wrap">
+        <a class="brand" href="../index.html"><img src="../images/myprofilephoto.png" alt="">Nick’s Blog</a>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="about.html">About me</a>
+            <a href="blog.html">Blog</a>
+            <a aria-current="location" href="projects.html">Projects</a>
+            <a href="contacts.html">Contacts</a>
+        </nav>
+        <div class="header-actions">
+            <a class="github" href="https://github.com/Neck1T2099">GitHub ↗</a>
+        </div>
+    </div>
+</header>
+<main class="wrap project">
+    <div class="project-title">
+        <img class="game-icon" src="../images/curtu.png" width="64" height="64" alt="">
+        <h1>Curtu Simulator<em>.</em></h1>
+        <span class="status">Active</span>
+    </div>
+    <div class="intro-video">
+        <video width="1280" height="720" controls playsinline preload="none"
+               poster="../images/curtu-intro.webp" src="../videos/curtu-intro.mp4"
+               aria-label="Curtu Simulator game preview">
+            <a href="../videos/curtu-intro.mp4">Watch the Curtu Simulator intro</a>
+        </video>
+        <button type="button" hidden aria-label="Play Curtu Simulator intro, 19 seconds">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M25 18 47 32 25 46Z"/></svg>
+            <span>0:19</span>
+        </button>
+    </div>
+    <p id="video-fallback" hidden><a href="../videos/curtu-intro.mp4">Open the video directly ↗</a></p>
+    <section class="devlog">
+        <h2>Development log<em>.</em></h2>
+        <p>I’ll share updates here as I build the game.</p>
+    </section>
+</main>
+<script>
+    const video = document.querySelector('.intro-video video');
+    const play = document.querySelector('.intro-video button');
+    video.controls = false;
+    play.hidden = false;
+    function showFallback() {
+        document.getElementById('video-fallback').hidden = false;
+    }
+    video.addEventListener('error', showFallback);
+    play.addEventListener('click', () => {
+        video.controls = true;
+        play.hidden = true;
+        video.focus({ preventScroll: true });
+        video.play().catch(showFallback);
+    });
+</script>
+</body>
+</html>
