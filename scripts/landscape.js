@@ -3,7 +3,7 @@
     const canvas = document.querySelector('.hero canvas');
     const ctx = canvas.getContext('2d', { alpha: false });
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    const height = 220, shore = 174;
+    const height = 220, shore = 174, moonY = 79;
     let width, center, night, day, stars, clouds;
 
     function randomSequence(seed) {
@@ -107,21 +107,48 @@
         ctx.globalAlpha = 1;
     }
 
+    function drawCelestialBody(t, y, light) {
+        const radius = Math.round(26 + light * 4);
+        // Slide the cutout out of the disc as dawn approaches. Leaving the
+        // pixels untouched lets the sky and its glow show through the crescent.
+        const dx = 11 + 46 * light, dy = -8 - 12 * light;
+        for (let row = -radius; row <= radius; row++) {
+            const r = Math.round(Math.sqrt(radius ** 2 - row ** 2 + 14));
+            const inset = 25 ** 2 - (row - dy) ** 2;
+            const cut = Math.sqrt(Math.max(0, inset));
+            const left = Math.round(dx - cut), right = Math.round(dx + cut);
+            const shade = (1 - light) * (row + radius) / (2 * radius) + (row > 6 ? light : 0);
+            ctx.fillStyle = `rgb(255,${234 - 18 * shade - light * 23},${213 - 19 * shade - light * 83})`;
+            if (inset <= 0 || left > r) {
+                ctx.fillRect(center - r, y + row, 2 * r + 1, 1);
+            } else {
+                if (left > -r) ctx.fillRect(center - r, y + row, left + r, 1);
+                if (right < r) ctx.fillRect(center + right + 1, y + row, r - right, 1);
+            }
+        }
+
+        const sparkle = Math.max(0, 1 - light * 3);
+        if (!sparkle) return;
+        ctx.fillStyle = '#fff2de';
+        for (const [x, offset, size] of [[10,-9,4], [22,-20,2]]) {
+            ctx.globalAlpha = sparkle * (.8 + .17 * Math.sin(t * 1.4 + x));
+            const sx = center + x, sy = y + offset;
+            ctx.fillRect(sx, sy - size, 1, 2 * size + 1);
+            ctx.fillRect(sx - size + 1, sy, 2 * size - 1, 1);
+            if (size > 2) ctx.fillRect(sx - 1, sy - 1, 3, 3);
+        }
+        ctx.globalAlpha = 1;
+    }
+
     function drawSky(t, light) {
         if (light < 1) drawStars(t, 1 - light);
-        const y = Math.round(79 - light * 20 + 10 * Math.sin(light * Math.PI));
+        const y = Math.round(moonY - light * 20 + 10 * Math.sin(light * Math.PI));
         const glow = ctx.createRadialGradient(center, y, 18, center, y, 112);
         glow.addColorStop(0, `rgba(255,${167 + light * 22},${207 - light * 112},.56)`);
         glow.addColorStop(1, 'rgba(255,153,140,0)');
         ctx.fillStyle = glow;
         ctx.fillRect(center - 112, 0, 224, height);
-        const radius = Math.round(26 + light * 4);
-        for (let row = -radius; row <= radius; row++) {
-            const r = Math.round(Math.sqrt(radius ** 2 - row ** 2 + 14));
-            const shade = row > 6 ? 1 : 0;
-            ctx.fillStyle = `rgb(255,${234 - 18 * shade - light * 23},${213 - 19 * shade - light * 83})`;
-            ctx.fillRect(center - r, y + row, 2 * r + 1, 1);
-        }
+        drawCelestialBody(t, y, light);
 
         for (const cloud of clouds) {
             const { x, y, speed, parts, high } = cloud;
@@ -175,7 +202,7 @@
         stars = Array.from({ length: width * .54 }, (_, i) => ({
             x: Math.floor(random() * width), y: Math.floor(random() * 122),
             phase: random() * 6.28, bright: i % 19 === 0
-        }));
+        })).filter(star => Math.hypot(star.x - center, star.y - moonY) > 33);
         clouds = Array.from({ length: Math.ceil(width / 17) }, (_, i) => {
             const high = i % 4 === 0;
             const parts = high
