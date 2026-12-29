@@ -84,6 +84,11 @@
 .devlog h2 { font-size:clamp(24px,4vw,32px); letter-spacing:-.04em }
 .devlog h3 { margin:12px 0; font-size:19px; color:var(--accent) }
 .devlog p { margin-top:12px; max-width:76ch; font-size:17px; line-height:1.65 }
+#game-updates { margin:18px 0 30px; border-bottom:1px solid var(--line) }
+#game-updates article { border-top:1px solid var(--line); padding:18px 0 20px }
+#game-updates time { font:600 15px Consolas,monospace; color:var(--accent) }
+#game-updates p { margin-top:6px; color:var(--text) }
+#game-updates summary { padding:8px 0 18px }
 @media (max-width:520px) {
     .chapters button { flex-direction:column; gap:0; padding:6px 4px }
     .intro-video button:not([hidden]) { padding-top:39% }

@@ -48,4 +48,6 @@ To check the data sources locally, run `node -e "const f=require('./lib/faceit.j
 
 When changing the featured game, update both `index.html` and `pages/projects.html`.
 
+The game's release workflow updates `data/curtu-devlog.json` on `main`. Pull the latest commits before editing the site. Keep the introductory alpha article in `pages/curtu.html` and new updates in the feed. The page shows the three newest entries and keeps older entries under Earlier updates.
+
 [MIT License](LICENSE)
