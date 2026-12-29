@@ -1,5 +1,12 @@
 [
   {
+    "update": 60,
+    "date": "2026-12-29",
+    "notes": [
+      "Fresh shifts now change the warehouse entrance, route, platforms, scenery and visitor positions. Returning during the same shift preserves the layout."
+    ]
+  },
+  {
     "update": 59,
     "date": "2026-12-29",
     "notes": [
