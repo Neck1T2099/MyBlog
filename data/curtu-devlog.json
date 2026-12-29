@@ -1,5 +1,12 @@
 [
   {
+    "update": 67,
+    "date": "2026-12-29",
+    "notes": [
+      "Fight across a wider arena. Both edges now follow the screen, and the camera returns to Curtu after the fight."
+    ]
+  },
+  {
     "update": 66,
     "date": "2026-12-29",
     "notes": [
