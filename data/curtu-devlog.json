@@ -1,5 +1,22 @@
 [
   {
+    "update": 5,
+    "date": "2026-12-29",
+    "notes": [
+      "The bridge outside Curtu’s apartment now reaches both banks of the canal throughout the day.",
+      "The new cigarette icon has a straight white body and a short filter so it stands out from rolled items.",
+      "Keep track of days through the first year and look out for a new YosApp message on each work anniversary.",
+      "The test locker now holds the full item selection and 5,000 Evro. Older playtest saves get one restock.",
+      "Jacopo carries valuable goods more often. Restaurant crates have a 20% higher chance of dropping a joint.",
+      "XP, cash and items now appear above Curtu. Quick pickups stack and wait their turn while you inspect a discovery.",
+      "Enemies can attack together. Later rooms are tougher, and visitors on the night shift are three times stronger and award half the XP.",
+      "Each shift brings a new route across five longer restaurant halls. Explore the platforms for a chance at a bonus chest.",
+      "Missed shifts bring a call you can decline. Crowds flee when Rocco arrives, and the Dining Floor offers an optional rematch.",
+      "Open Maps inside the restaurant to see your position, nearby platforms and the route to the next room.",
+      "The Stock Room now ends with a new encounter. Watch for the windup, duck under a punch and collect the rewards before clocking out."
+    ]
+  },
+  {
     "update": 4,
     "date": "2026-12-29",
     "notes": [
