@@ -1,5 +1,12 @@
 [
   {
+    "update": 27,
+    "date": "2026-12-29",
+    "notes": [
+      "Respond to a warning inside the casino. When security goes down, the door shows the time left until reopening."
+    ]
+  },
+  {
     "update": 26,
     "date": "2026-12-29",
     "notes": [
