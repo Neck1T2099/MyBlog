@@ -1,5 +1,12 @@
 [
   {
+    "update": 18,
+    "date": "2026-12-29",
+    "notes": [
+      "Choose how to respond when running late. Missed shifts appear in YosApp and Bank, and trying to leave early brings a warning."
+    ]
+  },
+  {
     "update": 17,
     "date": "2026-12-29",
     "notes": [
