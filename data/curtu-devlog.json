@@ -1,5 +1,12 @@
 [
   {
+    "update": 19,
+    "date": "2026-12-29",
+    "notes": [
+      "The calendar displays today’s shift status, the Missions panel highlights your next stop, and sleep restores full health."
+    ]
+  },
+  {
     "update": 18,
     "date": "2026-12-29",
     "notes": [
