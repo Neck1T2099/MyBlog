@@ -1,5 +1,12 @@
 [
   {
+    "update": 55,
+    "date": "2026-12-29",
+    "notes": [
+      "Inventory and trading shortcuts now share a dedicated strip. Shops with rotating stock show when the selection changes."
+    ]
+  },
+  {
     "update": 54,
     "date": "2026-12-29",
     "notes": [
