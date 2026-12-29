@@ -1,5 +1,12 @@
 [
   {
+    "update": 64,
+    "date": "2026-12-29",
+    "notes": [
+      "Use E for doors, shops, lockers and other interactions. Use F for pickups. At either express stall, tap E to shop or hold it to travel."
+    ]
+  },
+  {
     "update": 63,
     "date": "2026-12-29",
     "notes": [
