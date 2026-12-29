@@ -1,5 +1,12 @@
 [
   {
+    "update": 33,
+    "date": "2026-12-29",
+    "notes": [
+      "The title screen shows the version and edition in the bottom left. Demo and Alpha progress use separate save folders."
+    ]
+  },
+  {
     "update": 32,
     "date": "2026-12-29",
     "notes": [
