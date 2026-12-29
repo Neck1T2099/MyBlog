@@ -1,5 +1,12 @@
 [
   {
+    "update": 15,
+    "date": "2026-12-29",
+    "notes": [
+      "Double-tap crouch on a raised platform to drop down to the next landing."
+    ]
+  },
+  {
     "update": 14,
     "date": "2026-12-29",
     "notes": [
