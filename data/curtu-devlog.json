@@ -1,5 +1,12 @@
 [
   {
+    "update": 48,
+    "date": "2026-12-29",
+    "notes": [
+      "Small icons show each active power and a thin bar tracks its remaining time."
+    ]
+  },
+  {
     "update": 47,
     "date": "2026-12-29",
     "notes": [
