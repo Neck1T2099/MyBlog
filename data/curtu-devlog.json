@@ -1,5 +1,12 @@
 [
   {
+    "update": 22,
+    "date": "2026-12-29",
+    "notes": [
+      "Maps now shows Home, Restaurant, Market and Neonstraat with a highlighted route and a separate floor map inside the restaurant."
+    ]
+  },
+  {
     "update": 21,
     "date": "2026-12-29",
     "notes": [
