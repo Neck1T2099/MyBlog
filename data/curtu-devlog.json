@@ -7,6 +7,13 @@
     ]
   },
   {
+    "update": 31,
+    "date": "2026-12-29",
+    "notes": [
+      "Scroll inventory and locker lists, pin recipes beside their names and see a spark of color when you study a scroll. Use E for the cellar collection."
+    ]
+  },
+  {
     "update": 30,
     "date": "2026-12-29",
     "notes": [
