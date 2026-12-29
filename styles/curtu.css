@@ -13,6 +13,12 @@
     letter-spacing:-.05em;
 }
 .project-title .game-icon { width:clamp(36px,10vw,64px); height:auto }
+.pitch {
+    max-width:none;
+    margin-bottom:18px;
+    color:var(--text);
+    font-size:clamp(17px,2vw,22px);
+}
 .intro-video { position:relative }
 .intro-video video {
     display:block;
@@ -22,21 +28,25 @@
     box-shadow:0 12px 36px #0003;
 }
 .intro-video video:fullscreen { height:100%; border-radius:0 }
-.intro-video button {
+.intro-video button:not([hidden]) {
+    display:flex;
+    align-items:center;
+    gap:12px;
     position:absolute;
     inset:0;
     width:100%;
     max-width:none;
     border:0;
-    padding:0;
+    padding:43% 4% 0;
     border-radius:14px;
-    background:transparent;
+    background:linear-gradient(transparent 62%,#090814dc);
     color:white;
+    font-size:clamp(16px,2.4vw,22px);
+    font-weight:650;
 }
 .intro-video svg {
     display:block;
-    margin:auto;
-    width:clamp(48px,8vw,76px);
+    width:clamp(34px,6vw,58px);
     border:2px solid #ffffffce;
     border-radius:50%;
     background:#100e22b8;
@@ -45,17 +55,39 @@
 }
 .intro-video button:is(:hover,:focus-visible) svg { background:var(--ink); color:var(--accent) }
 .intro-video span {
-    position:absolute;
-    bottom:5%;
-    right:3%;
+    margin-left:auto;
     border-radius:5px;
     background:#090814ce;
     padding:2px 8px;
     font-size:14px;
 }
-.devlog { margin-top:clamp(28px,5vh,52px) }
+.chapters:not([hidden]) {
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    padding-block:8px;
+    border-bottom:1px solid var(--line);
+}
+.chapters button {
+    display:flex;
+    align-items:center;
+    gap:.55em;
+    padding:10px 0;
+    color:var(--text);
+    background:none;
+    font-weight:600;
+    font-size:clamp(14px,2vw,17px);
+}
+.chapters span { color:var(--accent); font:600 .92em Consolas,monospace }
+.chapters button:hover, #video-fallback a { text-decoration:underline; text-underline-offset:4px }
+.devlog { margin-top:clamp(28px,4vh,42px) }
 .devlog h2 { font-size:clamp(24px,4vw,32px); letter-spacing:-.04em }
-.devlog p { margin-top:6px; max-width:none; font-size:17px }
+.devlog h3 { margin:12px 0; font-size:19px; color:var(--accent) }
+.devlog p { margin-top:12px; max-width:76ch; font-size:17px; line-height:1.65 }
+@media (max-width:520px) {
+    .chapters button { flex-direction:column; gap:0; padding:6px 4px }
+    .intro-video button:not([hidden]) { padding-top:39% }
+}
 @media (max-width:360px) {
     .project-title .game-icon { display:none }
 }

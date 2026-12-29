@@ -4,9 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Curtu Simulator · Nick’s Blog</title>
+    <meta name="description" content="Watch the Curtu Simulator gameplay trailer. Get to work, fight your way through five restaurant stages and try to stay on Rocco’s good side.">
     <link rel="icon" type="image/jpeg" sizes="64x64" href="../images/github-avatar.jpg">
     <link rel="stylesheet" href="../styles/style.css">
-    <link rel="stylesheet" href="../styles/curtu.css">
+    <link rel="stylesheet" href="../styles/curtu.css?v=2">
     <link rel="stylesheet" href="../styles/banners.css">
     <script defer src="../scripts/banners.js"></script>
     <script defer src="../scripts/landscape.js"></script>
@@ -35,42 +36,66 @@
         <div class="wrap project-title">
             <img class="game-icon" src="../images/curtu.png" width="64" height="64" alt="">
             <h1>Curtu Simulator<em>.</em></h1>
-            <span class="status">Active</span>
+            <span class="status">Alpha</span>
         </div>
     </div>
     <div class="wrap project">
+        <p class="pitch">Your shift starts at 11. It’s 10:30. Surely there’s time for one hand of blackjack.</p>
         <div class="intro-video">
-            <video width="1280" height="720" controls playsinline preload="none"
-                   poster="../images/curtu-intro.webp" src="../videos/curtu-intro.mp4"
-                   aria-label="Curtu Simulator game preview">
-                <a href="../videos/curtu-intro.mp4">Watch the Curtu Simulator intro</a>
+            <video id="trailer" width="1920" height="1080" controls playsinline preload="none"
+                   poster="../images/curtu-trailer.webp" aria-label="Curtu Simulator gameplay trailer">
+                <source media="(max-width: 700px)" src="../videos/curtu-trailer-mobile.mp4" type="video/mp4">
+                <source src="../videos/curtu-trailer.mp4" type="video/mp4">
+                <track kind="captions" label="English" srclang="en" src="../videos/curtu-trailer-en.vtt">
+                <a href="../videos/curtu-trailer.mp4">Watch the Curtu Simulator trailer</a>
             </video>
-            <button type="button" hidden aria-label="Play Curtu Simulator intro, 19 seconds">
+            <button type="button" hidden aria-label="Play Curtu Simulator trailer, 1 minute 22 seconds" aria-controls="trailer">
                 <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M25 18 47 32 25 46Z"/></svg>
-                <span>0:19</span>
+                Play trailer
+                <span>1:22</span>
             </button>
         </div>
-        <p id="video-fallback" hidden><a href="../videos/curtu-intro.mp4">Open the video directly ↗</a></p>
+        <p id="video-fallback" hidden><a href="../videos/curtu-trailer.mp4">Open the trailer directly ↗</a></p>
+        <div class="chapters" role="group" aria-label="Jump to a trailer chapter" hidden>
+            <button type="button" data-start="14" aria-controls="trailer"><span>0:14</span> Crafting</button>
+            <button type="button" data-start="34" aria-controls="trailer"><span>0:34</span> Casino</button>
+            <button type="button" data-start="53" aria-controls="trailer"><span>0:53</span> Rocco</button>
+        </div>
         <section class="devlog">
             <h2>Development log<em>.</em></h2>
-            <p>I’ll share updates here as I build the game.</p>
+            <article>
+                <h3>Alpha 0.1.2 <span>·</span> One shift with Curtu</h3>
+                <p>I’m building Curtu Simulator at Stupido Studios. It’s a pixel-art beat ’em up set in a city inspired by Rotterdam. Light up inside the restaurant and your boss Rocco comes crashing through the ceiling.</p>
+                <p>There are 59 joints to discover. Find recipes, grow ingredients at home and roll your own. Dragon Crown gives you wings that shoot fireballs in both directions. Banana Kush turns a room full of angry customers into bananas.</p>
+                <p>Fight through five stages, from the stock room to the dining floor. You can clock out at 8 PM or stay for overtime. After midnight, enemies hit twice as hard and give you 50% more XP.</p>
+                <p>Over on Neonstraat, you can play slots, roulette and blackjack. Pull the dealer across the table and the bouncer will show you the quickest way out.</p>
+            </article>
         </section>
     </div>
 </main>
 <script>
     const video = document.querySelector('.intro-video video');
     const play = document.querySelector('.intro-video button');
+    const chapters = document.querySelector('.chapters');
     video.controls = false;
     play.hidden = false;
+    chapters.hidden = false;
     function showFallback() {
         document.getElementById('video-fallback').hidden = false;
     }
-    video.addEventListener('error', showFallback);
-    play.addEventListener('click', () => {
+    function playTrailer(start) {
         video.controls = true;
         play.hidden = true;
+        if (start !== undefined) video.currentTime = start;
         video.focus({ preventScroll: true });
-        video.play().catch(showFallback);
+        video.play().catch(error => {
+            if (error.name !== 'AbortError') showFallback();
+        });
+    }
+    video.addEventListener('error', showFallback);
+    play.addEventListener('click', () => playTrailer());
+    chapters.querySelectorAll('button').forEach(button => {
+        button.addEventListener('click', () => playTrailer(Number(button.dataset.start)));
     });
 </script>
 </body>
