@@ -1,5 +1,12 @@
 [
   {
+    "update": 46,
+    "date": "2026-12-29",
+    "notes": [
+      "Midair swaps respond to the next click sooner. Fists and the Pala have distinct combo sounds, and crates crack as they break."
+    ]
+  },
+  {
     "update": 45,
     "date": "2026-12-29",
     "notes": [
