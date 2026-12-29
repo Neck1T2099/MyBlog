@@ -1,5 +1,12 @@
 [
   {
+    "update": 16,
+    "date": "2026-12-29",
+    "notes": [
+      "The phone takes over controls while time, enemies and movement in the world continue."
+    ]
+  },
+  {
     "update": 15,
     "date": "2026-12-29",
     "notes": [
