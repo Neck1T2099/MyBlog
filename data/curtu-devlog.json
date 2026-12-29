@@ -1,5 +1,12 @@
 [
   {
+    "update": 69,
+    "date": "2026-12-29",
+    "notes": [
+      "Jump and flight cards now keep the whole arc in view without a blank strip at the side of the room."
+    ]
+  },
+  {
     "update": 67,
     "date": "2026-12-29",
     "notes": [
